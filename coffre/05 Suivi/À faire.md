@@ -1,0 +1,31 @@
+---
+type: suivi
+tags:
+  - suivi
+---
+
+# À faire
+
+## Avant de donner l’application à des étudiants
+
+- [ ] Faire relire le cours et les questions par un enseignant : [[Anatomie]]
+- [x] Choisir la licence : GPL v3 pour le code, voir [[Modèles 3D et licences]]
+- [ ] Rendre le dépôt GitHub public
+- [ ] Essayer sur de vrais téléphones, iPhone et Android : [[Application mobile]]
+- [ ] Préparer l’APK et l’IPA
+- [ ] Choisir un hébergement et un nom
+
+## Contenu
+
+- [ ] Compléter les [[Fiches de structure]] sans tableau de cours
+- [ ] Écrire plus de questions : [[Quiz QCM]]
+- [x] Remplacer les quatre questions en double : [[Quiz QCM]]
+- [x] Trouver un modèle libre d’oreille interne et d’iléum
+- [ ] Trouver un modèle libre du tympan, des osselets et du bassinet : [[Modèles 3D et licences]]
+- [ ] Ajouter de vraies images de scanner et d’IRM : [[Coupes]]
+
+## Idées
+
+- [ ] Muscles visibles pendant les [[Animations]]
+- [ ] Partager une vue par un lien : [[Vues enregistrées]]
+- [ ] Points faibles par région : [[Progression et trophées]]

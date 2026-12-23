@@ -1,0 +1,20 @@
+filters:
+  and:
+    - 'type == "fonctionnalite"'
+properties:
+  note.ecran:
+    displayName: "Écran"
+  note.statut:
+    displayName: "Statut"
+  note.maj:
+    displayName: "Mise à jour"
+views:
+  - type: table
+    name: "Par écran"
+    groupBy:
+      property: ecran
+      direction: ASC
+    order:
+      - file.name
+      - statut
+      - maj

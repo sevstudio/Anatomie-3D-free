@@ -1,0 +1,28 @@
+# Dépendances et fichiers produits
+node_modules/
+dist/
+.expo/
+__pycache__/
+*.tsbuildinfo
+*.log
+/mobile/public/
+
+# Réglages et secrets de chaque ordinateur
+.env*
+.obsidian/
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Notes gardées sur l'ordinateur
+/coffre/_local/
+
+# Fichiers Blender : ils contiennent des chemins de l'ordinateur, les scripts les refont
+/blender/
+*.blend
+*.blend1
+
+# Modèle fourni par Expo, sans rapport avec notre organisation
+/mobile/AGENTS.md

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Pour citer cette application, utilisez ces informations. Citez aussi les modèles 3D listés dans CREDITS.md."
+title: "Anatomie 3D"
+abstract: "Atlas d’anatomie en 3D, cours et quiz, libre et gratuit, pour les étudiants en médecine."
+type: software
+authors:
+  - name: "Les contributeurs d’Anatomie 3D"
+license: GPL-3.0-or-later
+keywords:
+  - anatomie
+  - médecine
+  - 3D
+  - enseignement

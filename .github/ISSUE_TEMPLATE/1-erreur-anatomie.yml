@@ -1,0 +1,35 @@
+name: Erreur dans le cours ou un quiz
+description: Une phrase, une réponse ou un nom de structure est faux
+title: "[Contenu] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Le cours et les quiz ont été générés par une IA : votre relecture compte.
+        N’ajoutez aucune donnée de patient ni aucune page de livre.
+  - type: input
+    id: endroit
+    attributes:
+      label: Où est l’erreur ?
+      placeholder: "Cours, Membre supérieur, section Plexus brachial"
+    validations:
+      required: true
+  - type: textarea
+    id: faux
+    attributes:
+      label: Ce qui est écrit
+    validations:
+      required: true
+  - type: textarea
+    id: juste
+    attributes:
+      label: Ce qui serait juste
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Livre, article ou cours, avec la page si possible
+    validations:
+      required: true

@@ -1,0 +1,22 @@
+# Versions
+
+Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Le détail jour par jour est dans le [journal](coffre/05%20Suivi/Journal.md).
+
+## [Non publié]
+
+### Ajouté
+
+- Atlas 3D : 1 999 structures, 19 systèmes, dissection, repères, fiches, recherche, vues enregistrées
+- Coupes axiales, coronales et sagittales
+- 44 mouvements articulaires et 6 schémas d’articulations
+- Cours de 11 chapitres, relié au modèle
+- Sept sortes de quiz, examen blanc et cartes de révision
+- Favoris, notes, progression et trophées, enregistrés sur l’appareil
+- Thèmes clair et sombre, navigation au clavier
+- Application pour téléphone et tablette, avec Expo
+
+### À savoir
+
+- Le cours et les quiz ont été générés par une IA et n’ont pas été relus par un enseignant.
+- Le tympan, les osselets de l’oreille et le bassinet du rein manquent : aucun modèle libre n’a encore été trouvé.
+- La version mobile n’a pas été essayée sur un vrai téléphone Android.

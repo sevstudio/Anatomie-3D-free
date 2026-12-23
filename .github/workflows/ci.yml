@@ -1,0 +1,60 @@
+name: Contrôles
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Application web
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: application
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: application/package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: Notes du coffre
+        run: npm run verifier-coffre
+      - name: Contenu à jour avec les notes
+        run: npm run contenu && git diff --exit-code -- src/donnees
+      - name: Tests
+        run: npm test
+      - name: Types et compilation
+        run: npm run build
+
+  mobile:
+    name: Application mobile
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            application/package-lock.json
+            mobile/package-lock.json
+      - run: npm ci --ignore-scripts
+        working-directory: application
+      - run: npm ci --ignore-scripts
+        working-directory: mobile
+      - name: Types
+        run: npx tsc --noEmit
+        working-directory: mobile

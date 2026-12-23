@@ -1,0 +1,37 @@
+name: Problème dans l’application
+description: Quelque chose ne marche pas ou s’affiche mal
+title: "[Problème] "
+labels: [bug]
+body:
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Que se passe-t-il ?
+      description: Dites aussi ce que vous attendiez.
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Comment le reproduire ?
+      placeholder: |
+        1. Ouvrir l’atlas
+        2. Toucher…
+    validations:
+      required: true
+  - type: dropdown
+    id: ou
+    attributes:
+      label: Où ?
+      options:
+        - Navigateur sur ordinateur
+        - Navigateur sur téléphone ou tablette
+        - Expo Go sur Android
+        - Expo Go sur iPhone ou iPad
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Appareil et navigateur
+      placeholder: "Windows 11, Firefox 150"
