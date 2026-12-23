@@ -30,7 +30,7 @@ Le point de rencontre est `application/src/etat/hote.ts` : sauvegarde, partage d
 - **Au lancement** : le téléphone montre un écran d’attente. La barre n’apparaît qu’une fois la page prête, car avant elle ne peut pas répondre.
 - **Entre les onglets** : un écran ouvert reste monté, caché. Atlas, Cours, Quiz et Espace se préparent juste après l’ouverture. Un exercice en cours n’est pas gardé, il se reprend depuis la sauvegarde.
 - **La page ne se recharge pas** : sur téléphone, la route vit en mémoire (`application/src/etat/route.ts`) et l’adresse de la page ne change jamais.
-- **Vue web** : `react-native-webview`, choisie par `useExpoDOMWebView: false` dans `App.tsx`. Ne pas revenir à `@expo/dom-webview`.
+- **Vue web** : `react-native-webview` sur iPhone, `@expo/dom-webview` sur Android, choisies par `useExpoDOMWebView` dans `App.tsx`. Ne pas les échanger : chacune laisse un écran vide sur l’autre téléphone.
 
 > [!bug] Ce que montrait un essai sur iPhone, le 23 décembre 2026
 > Sur iPhone, le nouvel écran s’affichait, puis toute la page se rechargeait environ une demi-seconde plus tard. Au lancement, `@expo/dom-webview` signalait « Unable to find the 'DomWebView' view ». Le déclencheur exact du rechargement n’est pas établi. L’essai sur ordinateur ne pouvait pas le voir : il n’utilise pas la vue web du téléphone.

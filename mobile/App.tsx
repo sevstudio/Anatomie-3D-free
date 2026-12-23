@@ -4,7 +4,7 @@ import { isGlassEffectAPIAvailable, isLiquidGlassAvailable } from 'expo-glass-ef
 import * as Sharing from 'expo-sharing';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, Linking, StyleSheet, useColorScheme, Text, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, BackHandler, Linking, Platform, StyleSheet, useColorScheme, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Anatomie, { type Commandes } from './src/Anatomie';
 import { Barre } from './src/Barre';
@@ -46,5 +46,6 @@ function Ecran() {
 }
 export default function App() { return <SafeAreaProvider><Ecran /></SafeAreaProvider>; }
 const styles = StyleSheet.create({ plein: { flex: 1 }, attente: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: 16 } });
-// react-native-webview plutôt que la vue d'Expo (@expo/dom-webview) : sur iPhone, celle-ci rechargeait la page à chaque onglet et signalait « Unable to find the 'DomWebView' view ».
-const DOM = { useExpoDOMWebView: false, scrollEnabled: false, bounces: false, contentInsetAdjustmentBehavior: 'never', style: styles.plein } as const;
+// Chaque téléphone a sa vue web. iPhone : react-native-webview, car celle d'Expo rechargeait la page à chaque onglet (« Unable to find the 'DomWebView' view »).
+// Android : celle d'Expo, car react-native-webview donne ses réglages à la page trop tard, et l'application installée restait sur l'écran d'attente.
+const DOM = { useExpoDOMWebView: Platform.OS === 'android', scrollEnabled: false, bounces: false, contentInsetAdjustmentBehavior: 'never', style: styles.plein } as const;
