@@ -30,14 +30,14 @@ Beaucoup d’étudiants en médecine cherchent une application d’anatomie en 3
 
 | | |
 | --- | --- |
-| **Atlas 3D** | 2 008 structures, 19 systèmes à afficher ou masquer, dissection couche par couche, repères nommés, noms en français, et en latin pour presque toutes |
+| **Atlas 3D** | 2 008 structures, 19 systèmes à afficher ou masquer, dissection couche par couche, repères nommés, noms en français, et en latin pour presque toutes. L’oreille va jusqu’au tympan et aux osselets, le rein jusqu’au bassinet et à ses vaisseaux |
 | **Coupes** | Axiales, coronales et sagittales, calculées dans le modèle, en couleur ou en gris comme un scanner |
 | **Animations** | 44 mouvements des articulations et 6 schémas, avec le plan, l’axe, l’amplitude et les muscles moteurs |
 | **Cours** | 11 chapitres et 86 sections, reliés au modèle 3D |
 | **Quiz** | Identifier, localiser, nommer ou pointer un repère, QCM, muscles, mise en ordre, examen blanc |
 | **Révision** | 604 cartes recto verso, remontrées au bon moment, et suivi de la progression |
 
-Tout reste sur votre appareil : ni compte, ni serveur, ni mesure d’audience.
+L’application marche sans Internet. Tout reste sur votre appareil : ni compte, ni serveur, ni mesure d’audience.
 
 <table>
 <tr>
@@ -47,6 +47,10 @@ Tout reste sur votre appareil : ni compte, ni serveur, ni mesure d’audience.
 <tr>
 <td><img src="docs/images/animations.webp" alt="Animation de l’abduction de l’épaule"><br><sub>L’abduction de l’épaule, image par image</sub></td>
 <td><img src="docs/images/quiz.webp" alt="La liste des quiz"><br><sub>Les quiz, sur le modèle ou sur le cours</sub></td>
+</tr>
+<tr>
+<td><img src="docs/images/oreille.webp" alt="L’enclume, un des osselets de l’oreille, et ses repères"><br><sub>L’enclume, un des trois osselets de l’oreille</sub></td>
+<td><img src="docs/images/rein.webp" alt="Le bassinet et les calices dans le rein"><br><sub>Le bassinet et ses calices, de forme schématique</sub></td>
 </tr>
 <tr>
 <td><img src="docs/images/cours.webp" alt="Le cours et ses onze chapitres"><br><sub>Le cours, en onze chapitres</sub></td>
@@ -61,9 +65,18 @@ Tout reste sur votre appareil : ni compte, ni serveur, ni mesure d’audience.
 
 ## Installer
 
-Il faut [Node.js](https://nodejs.org) 24 ou plus récent. Téléchargez le projet avec le bouton **Code** en haut de cette page, ou clonez-le.
+> [!NOTE]
+> Il n’y a pas encore de version prête à télécharger, ni de site en ligne, ni de fiche sur les magasins d’applications. En attendant, chacun peut fabriquer la sienne à partir de ce dépôt.
+
+| Appareil | Comment | Sans Internet |
+| --- | --- | --- |
+| **Ordinateur** | Dans le navigateur, voir ci-dessous | Oui, avec la version compilée |
+| **Android** | Un fichier APK à installer : [tutoriel](docs/installer-android.md) | Oui |
+| **iPhone et iPad** | Le site ajouté à l’écran d’accueil, ou un fichier IPA avec SideStore : [tutoriel](docs/installer-iphone.md) | Oui |
 
 ### Sur ordinateur
+
+Il faut [Node.js](https://nodejs.org) 24 ou plus récent. Téléchargez le projet avec le bouton **Code** en haut de cette page, ou clonez-le.
 
 ```bash
 cd application
@@ -73,13 +86,17 @@ npm run dev
 
 L’application s’ouvre dans le navigateur. Sous Windows, un double-clic sur `Lancer Anatomie 3D.cmd` fait la même chose.
 
-Pour la mettre en ligne, `npm run build` produit un dossier `dist/` d’environ 14 Mo, à déposer sur n’importe quel hébergement de fichiers en `https`. Pour GitHub Pages, lancez **Site** dans l’onglet Actions.
+### Fabriquer les fichiers Android et iPhone
 
-### Sur téléphone et tablette
+Copiez ce dépôt sur votre compte avec **Fork**. Dans l’onglet **Actions**, choisissez **Fichiers d’installation**, puis **Run workflow**. L’APK sort signé avec une clé de test publique, l’IPA sans signature : la suite est dans [Application mobile](coffre/04%20Technique/Application%20mobile.md).
 
-Pour l’installer pour de bon : [Android](docs/installer-android.md) avec un APK, [iPhone et iPad](docs/installer-iphone.md) depuis l’écran d’accueil ou avec un IPA à signer soi-même.
+### Mettre le site en ligne
 
-Pour la modifier ou l’essayer, elle s’ouvre avec [Expo Go](https://expo.dev/go), sur Android et iPhone.
+`npm run build` produit un dossier `application/dist/` d’environ 14 Mo, à déposer sur n’importe quel hébergement de fichiers en `https`. Il n’y a pas de serveur à gérer. Pour GitHub Pages, lancez **Site** dans l’onglet Actions. Le détail est dans [Version web](coffre/04%20Technique/Version%20web.md).
+
+### Modifier la version mobile
+
+Elle s’ouvre avec [Expo Go](https://expo.dev/go), sur Android et iPhone.
 
 ```bash
 cd mobile
@@ -89,8 +106,14 @@ npm start
 
 Scannez ensuite le code QR. La marche à suivre complète, dont le compte Expo demandé sur iPhone, est dans [Application mobile](coffre/04%20Technique/Application%20mobile.md).
 
-> [!NOTE]
-> La version mobile est jeune. Elle n’est pas encore sur les magasins d’applications, et l’application installée n’a pas été essayée sur un vrai téléphone.
+### Ce qui a été essayé
+
+| Version | Essai |
+| --- | --- |
+| Navigateur sur ordinateur | Tous les écrans, et chaque quiz jusqu’au bilan |
+| APK | Sur un Android 15 virtuel, pas encore sur un vrai téléphone |
+| IPA | Fabriqué et contrôlé, jamais lancé sur un iPhone |
+| Site sur l’écran d’accueil | Simulé sur ordinateur, sans Internet. Pas encore sur un iPhone |
 
 ## Comment c’est fait
 
@@ -108,7 +131,7 @@ flowchart LR
 | [`application/`](application) | L’application web : Vite, React, TypeScript, Three.js |
 | [`mobile/`](mobile) | L’application téléphone et tablette, avec Expo. Elle réutilise les écrans du web |
 | [`coffre/`](coffre) | Un coffre [Obsidian](https://obsidian.md) : le cours, les questions, les choix techniques et le journal |
-| [`docs/`](docs) | Les images de cette page |
+| [`docs/`](docs) | Les tutoriels d’installation et les images de cette page |
 
 Le cours affiché dans l’application vient des notes de `coffre/03 Anatomie/`. Pour corriger une phrase ou une question, on corrige la note, pas le code. L’[architecture](coffre/04%20Technique/Architecture.md) est décrite en détail dans le coffre.
 

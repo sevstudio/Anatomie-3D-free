@@ -14,6 +14,9 @@ tags:
 - Essais automatiques sur ordinateur, en taille téléphone et tablette
 - Style [[Liquid Glass]] et [[Application mobile]]
 - Dépôt GitHub préparé : licence, crédits, guide de contribution, contrôles automatiques
+- APK et IPA fabriqués par GitHub, tutoriels d’installation : [[Application mobile]]
+- Site prêt pour l’écran d’accueil et l’usage sans Internet, pas encore en ligne : [[Version web]]
+- Tympan, osselets, bassinet et vaisseaux du rein : [[Modèles 3D et licences]]
 
 ## En cours
 

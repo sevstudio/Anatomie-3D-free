@@ -37,6 +37,8 @@ Apple n’accepte que les applications signées, et le fichier `anatomie-3d.ipa`
 
 Il faut iOS 16.4 ou plus récent, un code de verrouillage, le Wi-Fi, un câble et un ordinateur.
 
+Le fichier n’est pas encore proposé au téléchargement. Pour le fabriquer, voir [le README](../README.md#fabriquer-les-fichiers-android-et-iphone).
+
 > [!WARNING]
 > SideStore, iloader et LocalDevVPN ne sont ni d’Apple ni de ce projet, et votre compte Apple est demandé. Il n’a pas besoin d’être celui de l’iPhone : un second compte, créé exprès, est plus prudent.
 

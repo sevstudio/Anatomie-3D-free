@@ -26,6 +26,9 @@ body:
       options:
         - Navigateur sur ordinateur
         - Navigateur sur téléphone ou tablette
+        - Site ajouté à l’écran d’accueil
+        - Application Android (APK)
+        - Application iPhone ou iPad (IPA)
         - Expo Go sur Android
         - Expo Go sur iPhone ou iPad
     validations:

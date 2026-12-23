@@ -2,6 +2,8 @@
 
 Il faut un téléphone ou une tablette sous Android 7 ou plus récent, et environ 200 Mo libres. Le fichier pèse environ 42 Mo. Aucun compte n’est demandé.
 
+Le fichier n’est pas encore proposé au téléchargement. Pour le fabriquer, voir [le README](../README.md#fabriquer-les-fichiers-android-et-iphone).
+
 1. Copiez le fichier `anatomie-3d.apk` sur le téléphone : par câble, par Drive, ou en vous l’envoyant.
 2. Sur le téléphone, ouvrez l’application **Fichiers**, puis touchez `anatomie-3d.apk`.
 3. Android dit que cette source n’est pas autorisée. Touchez **Paramètres**, puis activez **Autoriser cette source**. Revenez en arrière.

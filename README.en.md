@@ -21,14 +21,14 @@ Many medical students look for a 3D anatomy app and cannot find a free one. Anat
 
 ## What it does
 
-- **3D atlas**: 2,008 structures in 19 systems, dissection, named landmarks, French names, and Latin ones for almost all
+- **3D atlas**: 2,008 structures in 19 systems, dissection, named landmarks, French names, and Latin ones for almost all. It goes down to the eardrum and ossicles, and to the renal pelvis and kidney vessels (schematic shapes)
 - **Sections**: axial, coronal and sagittal cuts computed from the model
 - **Animations**: 44 joint movements and 6 diagrams
 - **Course**: 11 chapters and 86 sections linked to the model
 - **Quizzes**: identify, locate, name or point at landmarks, multiple choice, muscles, ordering, mock exam
 - **Revision**: 604 flashcards with spaced repetition
 
-Everything stays on your device: no account, no server, no tracking.
+It works offline. Everything stays on your device: no account, no server, no tracking.
 
 ## Run it
 
@@ -40,7 +40,9 @@ npm install
 npm run dev
 ```
 
-For phones and tablets, run `npm install` then `npm start` in `mobile/` and scan the QR code with [Expo Go](https://expo.dev/go).
+To develop on a phone or tablet, run `npm install` then `npm start` in `mobile/` and scan the QR code with [Expo Go](https://expo.dev/go).
+
+There is no ready-made download or hosted site yet. To make your own, fork this repository and run **Fichiers d’installation** (Android APK, unsigned iOS IPA) or **Site** (GitHub Pages) from the Actions tab. The install guides, in French, are in [`docs/`](docs). The APK has only been tried on a virtual Android phone, and the IPA has never been launched on an iPhone.
 
 ## License
 

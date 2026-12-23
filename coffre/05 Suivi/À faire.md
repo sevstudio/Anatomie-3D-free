@@ -14,8 +14,7 @@ tags:
 - [ ] Essayer sur de vrais téléphones, iPhone et Android : [[Application mobile]]
 - [x] Préparer l’APK et l’IPA : [[Application mobile]]
 - [x] Préparer la version web pour l’écran d’accueil : [[Version web]]
-- [ ] Mettre la version web en ligne : choix à faire par le propriétaire du projet
-- [ ] Choisir un hébergement et un nom
+- [ ] Mettre la version web en ligne : GitHub Pages est prêt, mais demande un dépôt public
 
 ## Contenu
 
