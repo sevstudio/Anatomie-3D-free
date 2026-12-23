@@ -1,0 +1,40 @@
+name: Site
+
+# Met l'application web en ligne sur GitHub Pages. Ne part jamais seul : à lancer à la main depuis l'onglet Actions,
+# après avoir choisi « GitHub Actions » dans Settings, Pages. Avec un compte gratuit, le dépôt doit être public.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+
+jobs:
+  publier:
+    name: Publier
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: application
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && npm test && npm run build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: application/dist
+      - id: publication
+        uses: actions/deploy-pages@v5

@@ -18,6 +18,7 @@ tags:
 | 2026-12-23 | Style Liquid Glass, réservé aux commandes | Aspect moderne et lisible, règles d’Apple : [[Liquid Glass]] |
 | 2026-12-23 | Application mobile avec Expo, qui réutilise les écrans du web | Un seul code et un seul contenu à corriger : [[Application mobile]] |
 | 2026-12-23 | APK et IPA fabriqués par GitHub, IPA non signé | Ni Mac ni compte payant, et rien de l’ordinateur dans les fichiers : [[Application mobile]] |
+| 2026-12-23 | Sur iPhone, écran d’accueil conseillé, SideStore en second choix | Ni ordinateur, ni compte Apple, ni limite de 7 jours : [[Version web]] |
 | 2026-12-23 | Oreille interne prise dans IE-Map, intestin grêle dans le Human Reference Atlas | Licence CC BY 4.0, vérifiée à la source |
 | 2026-12-23 | Les quiz commencent par les structures du cours | Une première question sur un détail rare décourage : [[Quiz identifier]] |
 | 2026-12-23 | Noms du cours dans la 3D, ancien nom entre parenthèses | Un seul nom à apprendre, par exemple « Capitatum (grand os) » |

@@ -15,9 +15,11 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Le dét
 - Thèmes clair et sombre, navigation au clavier
 - Application pour téléphone et tablette, avec Expo
 - Fabrication de l’APK et de l’IPA par GitHub, et tutoriels d’installation
+- Version web à ajouter à l’écran d’accueil, entière sans Internet après la première ouverture
 
 ### À savoir
 
 - Le cours et les quiz ont été générés par une IA et n’ont pas été relus par un enseignant.
 - Le bassinet, les calices et les vaisseaux dans le rein ont une forme schématique : ils ont été modélisés pour l’application.
+- La version web n’est pas en ligne, et son ajout à l’écran d’accueil n’a pas été essayé sur un iPhone.
 - L’APK n’a été essayé que sur un Android virtuel, et l’IPA n’a pas encore été lancé sur un iPhone.

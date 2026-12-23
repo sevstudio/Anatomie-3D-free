@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Trash2 } from 'lucide-react';
+import { hote } from '../etat/hote';
 import { lireEtat, modifier, serie, stockageEnPanne, useEtat, valider, VIDE } from '../etat/magasin';
 import type { Route } from '../etat/route';
 import { NOM_GENRE } from '../etat/seance';
@@ -58,10 +59,18 @@ function Reglages() {
     <section><h2>Dans l’atlas</h2><div className="groupe">
       {Bascule({ nom: 'Nom latin', cle: 'latin' })}{Bascule({ nom: 'Nom anglais', cle: 'anglais' })}{Bascule({ nom: 'Nom au survol de la souris', cle: 'survol' })}
     </div></section>
-    <section><h2>Mes données</h2><p>Elles restent sur cet appareil : aucun compte, aucun envoi. Exportez-les pour changer d’appareil.</p>
+    <section><h2>Mes données</h2><p>Elles restent sur cet appareil : aucun compte, aucun envoi. Exportez-les pour changer d’appareil.</p><HorsLigne />
       <div className="boutons"><button type="button" className="bouton" onClick={() => telecharger('anatomie-3d-sauvegarde.json', new Blob([JSON.stringify(lireEtat())], { type: 'application/json' }))}>Exporter</button><button type="button" className="bouton" onClick={() => fichier.current!.click()}>Importer</button><button type="button" className="bouton danger" onClick={() => { if (confirm('Effacer définitivement vos favoris, notes, vues et résultats ?')) { modifier(() => VIDE); setMessage('Données effacées.'); } }}>Tout effacer</button></div>
       <input ref={fichier} type="file" accept="application/json" hidden onChange={(x) => { void importer(x.target.files?.[0]); x.target.value = ''; }} /><p role="status">{message}</p></section>
   </>;
+}
+/** Dans un navigateur : dit quand tout le site est copié sur l'appareil. L'application installée, elle, contient déjà tout. */
+function HorsLigne() {
+  const [pret, setPret] = useState<boolean>();
+  useEffect(() => {
+    if (hote.base === undefined && 'serviceWorker' in navigator) void navigator.serviceWorker.getRegistration().then((r) => { if (r) { setPret(!!r.active); void navigator.serviceWorker.ready.then(() => setPret(true)); } });
+  }, []);
+  return pret === undefined ? null : <p role="status">{pret ? 'Prête à marcher sans Internet.' : 'Pas encore prête à marcher sans Internet : gardez l’application ouverte et connectée.'}</p>;
 }
 const Externe = ({ href, children }: { href: string; children: string }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>;
 function Credits() {

@@ -73,11 +73,11 @@ npm run dev
 
 L’application s’ouvre dans le navigateur. Sous Windows, un double-clic sur `Lancer Anatomie 3D.cmd` fait la même chose.
 
-Pour la mettre en ligne, `npm run build` produit un dossier `dist/` à déposer sur n’importe quel hébergement de fichiers.
+Pour la mettre en ligne, `npm run build` produit un dossier `dist/` d’environ 14 Mo, à déposer sur n’importe quel hébergement de fichiers en `https`. Pour GitHub Pages, lancez **Site** dans l’onglet Actions.
 
 ### Sur téléphone et tablette
 
-Pour l’installer pour de bon : [Android](docs/installer-android.md) avec un APK, [iPhone et iPad](docs/installer-iphone.md) avec un IPA à signer soi-même.
+Pour l’installer pour de bon : [Android](docs/installer-android.md) avec un APK, [iPhone et iPad](docs/installer-iphone.md) depuis l’écran d’accueil ou avec un IPA à signer soi-même.
 
 Pour la modifier ou l’essayer, elle s’ouvre avec [Expo Go](https://expo.dev/go), sur Android et iPhone.
 
@@ -90,7 +90,7 @@ npm start
 Scannez ensuite le code QR. La marche à suivre complète, dont le compte Expo demandé sur iPhone, est dans [Application mobile](coffre/04%20Technique/Application%20mobile.md).
 
 > [!NOTE]
-> La version mobile est jeune. Elle n’est pas encore sur les magasins d’applications, et n’a pas été essayée sur un vrai téléphone Android.
+> La version mobile est jeune. Elle n’est pas encore sur les magasins d’applications, et l’application installée n’a pas été essayée sur un vrai téléphone.
 
 ## Comment c’est fait
 

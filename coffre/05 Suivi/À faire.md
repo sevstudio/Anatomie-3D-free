@@ -13,6 +13,8 @@ tags:
 - [ ] Rendre le dépôt GitHub public
 - [ ] Essayer sur de vrais téléphones, iPhone et Android : [[Application mobile]]
 - [x] Préparer l’APK et l’IPA : [[Application mobile]]
+- [x] Préparer la version web pour l’écran d’accueil : [[Version web]]
+- [ ] Mettre la version web en ligne : choix à faire par le propriétaire du projet
 - [ ] Choisir un hébergement et un nom
 
 ## Contenu

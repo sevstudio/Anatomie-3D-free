@@ -17,7 +17,7 @@ Adapter l’application.
 - Transparence du verre, à couper si elle gêne : [[Liquid Glass]]
 - Latin et anglais dans les fiches
 - Exporter, importer et effacer ses données
-- Fonctionne hors ligne après une première visite
+- Dans un navigateur, dit si l’application est prête à marcher sans Internet : [[Version web]]
 
 ## Idées pour la suite
 

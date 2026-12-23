@@ -1,32 +1,70 @@
 # Installer Anatomie 3D sur iPhone et iPad
 
-Il faut iOS 16.4 ou plus récent, un ordinateur, un câble et un compte Apple gratuit. Le fichier pèse environ 17 Mo.
+Il y a deux solutions. La progression reste sur l’appareil dans les deux cas.
 
-Apple n’accepte que les applications signées. Le fichier `anatomie-3d.ipa` ne l’est pas : chacun le signe avec son propre compte, grâce à un outil tiers. Ce guide utilise [Sideloadly](https://sideloadly.io), sous Windows ou macOS.
+| | Écran d’accueil (conseillé) | Vraie application, avec SideStore |
+| --- | --- | --- |
+| Ordinateur | Non | Une fois, pour l’installation |
+| Compte Apple à donner | Non | Oui |
+| Durée | Sans limite | 7 jours, à renouveler depuis l’iPhone |
+| Sans Internet | Oui, après la première ouverture | Oui, mais le renouvellement demande Internet |
+| Taille | Environ 10 Mo à télécharger | Environ 17 Mo |
 
-> [!IMPORTANT]
-> Avec un compte gratuit, l’application s’arrête au bout de **7 jours** : il faut alors la réinstaller de la même façon. Trois applications au plus peuvent être installées ainsi. Un compte Apple Developer payant porte la durée à un an.
+Les données des deux versions sont séparées. Pour passer de l’une à l’autre : **Espace**, **Réglages**, **Exporter**, puis **Importer**.
+
+## Solution 1 : l’écran d’accueil
+
+> [!NOTE]
+> Le site n’est pas encore en ligne. Son adresse sera ajoutée ici.
+
+Il faut iOS 16.4 ou plus récent.
+
+1. Ouvrez l’adresse du site dans **Safari**.
+2. Touchez **Partager**. Sur les versions récentes d’iOS, ce bouton peut être dans le menu **…**.
+3. Touchez **Sur l’écran d’accueil**. Si l’option **Ouvrir comme app web** s’affiche, laissez-la activée.
+4. Touchez **Ajouter**.
+5. Ouvrez **Anatomie 3D** depuis l’écran d’accueil, avec Internet.
+6. Allez dans **Espace**, **Réglages**. Quand vous lisez « Prête à marcher sans Internet », vous pouvez couper la connexion.
+
+Les mises à jour se téléchargent seules. Elles s’appliquent après avoir fermé puis rouvert l’application.
 
 > [!WARNING]
-> Sideloadly n’est ni d’Apple ni de ce projet, et demande votre compte Apple. Beaucoup de personnes utilisent pour cela un second compte Apple, créé exprès.
+> Supprimer l’icône peut effacer vos données. Exportez-les avant, dans **Espace**, **Réglages**, **Exporter**.
 
-## Installer
+## Solution 2 : la vraie application, avec SideStore
 
-1. Sous Windows, installez iTunes et iCloud depuis le site d’Apple, pas depuis le Microsoft Store. Les liens sont sur la page de Sideloadly.
-2. Installez [Sideloadly](https://sideloadly.io).
+Apple n’accepte que les applications signées, et le fichier `anatomie-3d.ipa` ne l’est pas. [SideStore](https://sidestore.io) le signe avec votre compte Apple, puis renouvelle cette signature depuis l’iPhone.
+
+Il faut iOS 16.4 ou plus récent, un code de verrouillage, le Wi-Fi, un câble et un ordinateur.
+
+> [!WARNING]
+> SideStore, iloader et LocalDevVPN ne sont ni d’Apple ni de ce projet, et votre compte Apple est demandé. Il n’a pas besoin d’être celui de l’iPhone : un second compte, créé exprès, est plus prudent.
+
+### Installer SideStore
+
+1. Sur l’iPhone, installez **LocalDevVPN** depuis l’App Store.
+2. Sur l’ordinateur, installez [iloader](https://github.com/nab138/iloader). Sous Windows, il faut aussi iTunes, de préférence depuis le site d’Apple.
 3. Branchez l’iPhone, déverrouillez-le et touchez **Se fier à cet ordinateur**.
-4. Dans Sideloadly, choisissez l’iPhone, puis glissez `anatomie-3d.ipa` dans la fenêtre.
-5. Tapez votre compte Apple, puis cliquez sur **Start**. Attendez **Done**.
-6. Sur l’iPhone, ouvrez **Réglages**, **Général**, **VPN et gestion de l’appareil**. Touchez votre compte, puis **Faire confiance**.
-7. Ouvrez **Réglages**, **Confidentialité et sécurité**, **Mode développeur**. Activez-le, puis laissez l’iPhone redémarrer.
-8. Ouvrez **Anatomie 3D**.
+4. Dans iloader, connectez-vous avec le compte Apple choisi et sélectionnez l’iPhone. Cliquez sur **Install SideStore (Stable)**.
+5. Sur l’iPhone, ouvrez **Réglages**, **Général**, **VPN et gestion de l’appareil**. Touchez le compte et faites-lui confiance.
+6. Ouvrez **Réglages**, **Confidentialité et sécurité**, **Mode développeur**. Activez-le, puis laissez l’iPhone redémarrer.
+7. Ouvrez **LocalDevVPN** et touchez **Connect**.
+8. Ouvrez **SideStore**, connectez-vous avec le même compte. Dans **My Apps**, touchez **7 DAYS** à côté de SideStore.
 
-## Chaque semaine
+### Installer Anatomie 3D
 
-Recommencez les étapes 3 à 5 avec le même compte, sans désinstaller l’application : vos données restent. Sideloadly peut le faire seul si l’ordinateur est allumé.
+1. Enregistrez `anatomie-3d.ipa` dans l’application **Fichiers** de l’iPhone.
+2. Vérifiez que LocalDevVPN est connecté.
+3. Dans SideStore, **My Apps**, touchez **+**, puis choisissez le fichier.
 
-Par prudence, exportez vos données de temps en temps, dans **Espace**, **Réglages**, **Exporter**. Elles ne sont pas copiées dans iCloud : sans cet export, elles ne suivent pas sur un nouvel iPhone.
+L’ordinateur ne sert plus ensuite.
 
-## Sans réinstaller chaque semaine
+### Garder l’application
 
-L’application s’essaie aussi avec Expo Go, l’ordinateur allumé à côté : voir la note « Application mobile » du projet.
+SideStore renouvelle les applications en arrière-plan quand LocalDevVPN est connecté. Ne comptez pas seulement dessus : une fois par semaine, ouvrez **My Apps** et regardez le nombre de jours restants. Touchez ce nombre pour renouveler.
+
+- **Trois applications au plus** avec un compte gratuit, SideStore compris.
+- **Après une mise à jour d’iOS**, SideStore peut demander un nouveau fichier de jumelage. Rebranchez l’iPhone, puis dans iloader : **Manage Pairing File**, **Place**.
+- **Un compte Apple Developer payant** (99 dollars par an) porte la durée à un an.
+
+Ces étapes viennent de la [documentation de SideStore](https://docs.sidestore.io/docs/installation/install), sauf le bouton **+**, décrit par des guides tiers. Elles n’ont pas été essayées avec Anatomie 3D.

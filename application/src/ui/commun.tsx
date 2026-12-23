@@ -45,6 +45,12 @@ export function Dialogue({ titre, onFermer, children, classe = '' }: { titre: st
 export const Jauge = ({ valeur, total, nom }: { valeur: number; total: number; nom: string }) => <progress className="jauge" value={Math.min(valeur, total)} max={total || 1} aria-label={nom} />;
 export function telecharger(nom: string, contenu: Blob) {
   if (hote.partager) { const l = new FileReader(); l.onload = () => hote.partager!(nom, contenu.type, (l.result as string).split(',')[1]); l.readAsDataURL(contenu); return; }
+  // Sur l'écran d'accueil d'un téléphone, un téléchargement peut rester sans suite : on passe par la feuille de partage.
+  const f = new File([contenu], nom, { type: contenu.type });
+  if (matchMedia('(display-mode: standalone) and (pointer: coarse)').matches && navigator.canShare?.({ files: [f] })) { navigator.share({ files: [f] }).catch((e: Error) => { if (e.name !== 'AbortError') enregistrerFichier(nom, contenu); }); return; }
+  enregistrerFichier(nom, contenu);
+}
+function enregistrerFichier(nom: string, contenu: Blob) {
   const a = document.createElement('a'), u = URL.createObjectURL(contenu);
   a.href = u; a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
 }
