@@ -8,7 +8,7 @@ const milieu = (l) => l.reduce((a, v) => plus(a, v, 1 / l.length), [0, 0, 0]);
 const proche = (l, q) => l.reduce((a, v) => (dist(v, q) < dist(a, q) ? v : a));
 
 /** Tube fermé qui passe par les points, avec un rayon à chaque bout. */
-export function tube(sortie, pts, r0, r1, cotes = 7) {
+export function tube(sortie, pts, r0, r1, cotes = 10) {
   const L = [];
   for (let i = 0; i < pts.length - 1; i++) {
     const [a, b, c, d] = [pts[i - 1] ?? pts[i], pts[i], pts[i + 1], pts[i + 2] ?? pts[i + 1]];
@@ -38,18 +38,19 @@ export function vaisseauxDuRein({ pyramides, capsule, departs, veine }) {
     const voisin = P[veine ? i - 1 : i + 1] ?? P[veine ? i + 1 : i - 1], vers = moins(voisin.c, x.c), s = unite(plus(vers, x.d, -pt(vers, x.d))), u = croix(x.d, s);
     const loc = x.v.map((q) => { const r = moins(q, x.a); return [pt(r, x.d), pt(r, s), pt(r, u)]; }), h = Math.max(...loc.map((q) => q[0]));
     const flanc = (f) => Math.max(0.001, ...loc.filter((q) => Math.abs(q[0] - f * h) < 0.14 * h && Math.abs(q[2]) < 0.005).map((q) => q[1])) + jeu;
-    const monde = (a, b, c) => plus(plus(plus(x.a, x.d, a), s, b), u, c);
+    const cote = veine ? 0.0013 : -0.0009; // la veine longe l'artère, sans la recouvrir
+    const monde = (a, b, c) => plus(plus(plus(x.a, x.d, a), s, b), u, c + cote);
     const toit = (b, c) => Math.max(0.55 * h, ...loc.filter((q) => Math.hypot(q[1] - b, q[2] - c) < 0.0035).map((q) => q[0])) + jeu;
     const bas = monde(-0.0015, flanc(0.1), 0), dep = veine ? proche(troncs, bas) : proche(departs, bas);
     const w = flanc(0.75), coin = monde(0.8 * h, w, 0);
     tube(sortie, [dep, plus(plus(dep, moins(bas, dep), 0.6), x.d, -0.002), bas], 0.0014 * e, 0.0009 * e); // segmentaire
     tube(sortie, [bas, monde(0.4 * h, flanc(0.4), 0), coin], 0.0009 * e, 0.0007 * e); // interlobaire
-    const large = Math.max(...loc.map((q) => Math.abs(q[2]))) * 0.7, arc = [0.75, 0.4, 0, -0.45].map((k) => [k * w, 0]), travers = [-1, -0.5, 0, 0.5, 1].map((k) => [0.4 * w, k * large]);
+    const large = Math.max(...loc.map((q) => Math.abs(q[2]))) * 0.7, arc = [0.75, 0.5, 0.25, 0, -0.25, -0.5].map((k) => [k * w, 0]), travers = [-1, -0.7, -0.35, 0, 0.35, 0.7, 1].map((k) => [0.4 * w, k * large]);
     const sur = ([b, c]) => monde(toit(b, c), b, c);
     tube(sortie, [coin, ...arc.map(sur)], 0.0007 * e, 0.0004 * e); tube(sortie, travers.map(sur), 0.0004 * e, 0.0004 * e); // arquées
-    for (const q of [...arc, ...travers.filter((_, k) => k !== 2)]) { // interlobulaires, vers la capsule
+    for (const q of [...arc, ...travers.filter((_, k) => k !== 3)]) { // interlobulaires, vers la capsule
       const o = sur(q), n = proche(surface, plus(o, x.d, 0.006)), r = moins(n, o); if (Math.hypot(...r) < 0.002) continue;
-      tube(sortie, [o, plus(o, r, 0.35), plus(o, r, 0.7)], 0.00035 * e, 0.0002 * e, 5);
+      tube(sortie, [o, plus(o, r, 0.35), plus(o, r, 0.7)], 0.00035 * e, 0.00022 * e, 6);
     }
   });
   return { p: Float32Array.from(sortie.p), t: Uint32Array.from(sortie.t) };
@@ -77,8 +78,10 @@ export function fondre(cones, h = 0.0006, k = 0.0007) {
 
 /** Bassinet : petits calices sur les papilles, trois grands calices, puis un entonnoir jusqu'à l'uretère. Schématique. */
 export function bassinetDuRein({ papilles, uretere }) {
-  const U = points(uretere), haut = Math.max(...U.map((q) => q[1])), u = milieu(U.filter((q) => q[1] > haut - 0.004)), A = papilles.map((p) => milieu(points(p))).sort((x, y) => x[1] - y[1]);
-  const mix = (a, b, k) => plus(a, moins(b, a), k), c = mix(milieu(A), u, 0.5), cones = [[mix(milieu(A), u, 0.35), c, 0.0045, 0.0055], [c, u, 0.0055, 0.0022]];
+  const U = points(uretere), A = papilles.map((p) => milieu(points(p))).sort((x, y) => x[1] - y[1]);
+  // L'embouchure de l'uretère regarde en haut et en dehors : on en prend le bord, son centre et son rayon.
+  const e = unite([Math.sign(A[0][0]), 1, 0]), haut = Math.max(...U.map((q) => pt(q, e))), bord = U.filter((q) => pt(q, e) > haut - 0.0058), u = milieu(bord), r = 0.88 * milieu(bord.map((q) => [dist(q, u), 0, 0]))[0];
+  const mix = (a, b, k) => plus(a, moins(b, a), k), c = mix(milieu(A), u, 0.5), cones = [[mix(milieu(A), u, 0.35), c, 0.0045, 0.0055], [c, u, 0.0055, r], [u, plus(u, e, -0.006), r, 0.0035]];
   for (const i of [0, 1, 2]) {
     const l = A.slice(Math.floor((i * A.length) / 3), Math.floor(((i + 1) * A.length) / 3)), g = mix(milieu(l), c, 0.62); cones.push([c, g, 0.0038, 0.002]);
     for (const a of l) cones.push([g, mix(g, a, 0.65), 0.0015, 0.0011], [mix(g, a, 0.65), a, 0.0011, 0.003]);

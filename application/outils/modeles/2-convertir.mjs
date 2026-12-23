@@ -248,7 +248,7 @@ function traiter(src) {
   V.forEach(([v], i) => { for (let a = 0; a < 3; a++) pos[i * 3 + a] = P[v * 3 + a]; });
   const [mn, mx] = bornes(pos), taille = Math.max(...mx.map((v, i) => v - mn[i])) || 1e-4;
   let idx = Uint32Array.from(I);
-  const [s] = MeshoptSimplifier.simplify(idx, pos, 3, 36, Math.min(ECART[src.sys] ?? 0.0004, taille * 0.008), ['ErrorAbsolute']);
+  const [s] = MeshoptSimplifier.simplify(idx, pos, 3, 36, src.schema ? 0.00006 : Math.min(ECART[src.sys] ?? 0.0004, taille * 0.008), ['ErrorAbsolute']);
   if (s.length) idx = Uint32Array.from(s);
   const [ordre, nb] = MeshoptEncoder.reorderMesh(idx, true, true); // réindexe idx sur place
   const S = new ArrayBuffer(nb * 12), u16 = new Uint16Array(S), i8 = new Int8Array(S);
