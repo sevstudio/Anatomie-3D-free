@@ -1,4 +1,4 @@
-import { BASE } from '../etat/hote';
+import { telecharger } from '../etat/hote';
 import { Matrix4, Quaternion, Vector3 } from 'three';
 
 export type Image = number[]; // quaternion x y z w puis translation
@@ -13,7 +13,7 @@ export type Schemas = Record<string, { pieces: Piece[]; piste: Image[] }>;
 const cache = new Map<string, Promise<unknown>>();
 function lire<T>(f: string): Promise<T> {
   let p = cache.get(f);
-  if (!p) { p = fetch(`${BASE}${f}`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); }); p.catch(() => cache.delete(f)); cache.set(f, p); }
+  if (!p) { p = telecharger(f).then((r) => r.json()); p.catch(() => cache.delete(f)); cache.set(f, p); }
   return p as Promise<T>;
 }
 export const chargerAnimations = () => lire<Animations>('animations.json');

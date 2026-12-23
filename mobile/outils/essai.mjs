@@ -1,10 +1,11 @@
 // Essai de la page embarquée, avec un faux téléphone à la place du pont natif.
+// Page telle qu'elle est dans l'APK et l'IPA : npx expo export:embed --platform android --dev false --bundle-output <d>/index.bundle --assets-dest <d>/res --entry-file index.ts, puis l'adresse file:///<d>/www.bundle/<page>.html
 // npx expo start --port 8092 --localhost, puis : node outils/essai.mjs http://localhost:8092 <dossier de captures>
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 const { chromium } = createRequire(new URL('../../application/package.json', import.meta.url))('playwright-core');
 const [adresse, dossier] = process.argv.slice(2); mkdirSync(dossier, { recursive: true });
-const nav = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
+const nav = await chromium.launch({ channel: 'msedge', args: ['--allow-file-access-from-files', '--use-angle=d3d11', '--ignore-gpu-blocklist'] });
 const faux = ({ haut, bas, barreNative }) => {
   window.recus = []; window.memoire = sessionStorage.getItem('memoire');
   const initialProps = { props: { haut, bas, barreNative }, names: ['lire', 'enregistrer', 'partager', 'ouvrir', 'changerPage', 'changerTheme', 'changerPlein', 'pret'] };
@@ -22,7 +23,7 @@ for (const [nom, l, h, bords] of [['telephone', 390, 844, { haut: 47, bas: 34, b
   p.on('pageerror', (e) => err.push(String(e.message).slice(0, 300))); p.on('console', (m) => m.type() === 'error' && err.push(m.text().slice(0, 300)));
   let chargements = 0; p.on('framenavigated', (f) => { if (f === p.mainFrame()) chargements++; });
   await p.addInitScript(faux, bords);
-  await p.goto(`${adresse}/_expo/@dom/Anatomie.tsx?file=src/Anatomie.tsx`, { timeout: 120000 });
+  await p.goto(adresse.startsWith('file:') ? adresse : `${adresse}/_expo/@dom/Anatomie.tsx?file=src/Anatomie.tsx`, { timeout: 120000 });
   const depart = p.url();
   await p.waitForSelector('.accueil', { timeout: 120000 }); await p.waitForTimeout(1500); await p.screenshot({ path: `${dossier}/${nom}-accueil.png` });
   verifier(`${nom} : vignettes chargées`, await p.evaluate(() => [...document.images].every((i) => i.naturalWidth)));

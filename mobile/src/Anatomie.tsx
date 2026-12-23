@@ -30,7 +30,7 @@ export default function Anatomie({ ref, haut, bas, barreNative, lire, enregistre
   // L'application lit son hôte au chargement de ses modules : il doit donc être posé avant.
   const [App, setApp] = useState<ComponentType | null>(null);
   useEffect(() => { lire().catch(() => null).then((sauvegarde) => {
-    const hote: Hote = { base: process.env.EXPO_BASE_URL || '/', sauvegarde, enregistrer, partager, theme: changerTheme, plein: changerPlein };
+    const hote: Hote = { base: location.protocol === 'file:' ? './' : process.env.EXPO_BASE_URL || '/', sauvegarde, enregistrer, partager, theme: changerTheme, plein: changerPlein };
     Object.assign(globalThis, { anatomie3d: hote });
     nav = require('../../application/src/etat/route') as NonNullable<typeof nav>;
     setApp(() => require('../../application/src/App').App);

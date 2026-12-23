@@ -1,5 +1,5 @@
 import { MeshoptDecoder } from 'meshoptimizer';
-import { BASE } from '../etat/hote';
+import { telecharger } from '../etat/hote';
 import type { Cote, IdSysteme } from '../noyau/types';
 
 export interface Instance {
@@ -14,11 +14,6 @@ export interface Modele { id: IdSysteme; instances: Instance[]; positions: Float
 type Brut = [string, Cote, number, number, number, number, number, number, number, number, number, number, number, ('o' | 't')?, string?];
 interface Index { palette: [number, number, number][]; systemes: Record<IdSysteme, { sommets: number; indices: number; octetsSommets: number; instances: Brut[] }> }
 
-const telecharger = async (chemin: string) => {
-  const r = await fetch(`${BASE}${chemin}`);
-  if (!r.ok) throw new Error(`Modèle introuvable : ${chemin} (${r.status})`);
-  return r;
-};
 let index: Promise<Index> | undefined;
 const cache = new Map<IdSysteme, Promise<Modele>>();
 
