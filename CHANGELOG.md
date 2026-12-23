@@ -20,4 +20,4 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Le dét
 
 - Le cours et les quiz ont été générés par une IA et n’ont pas été relus par un enseignant.
 - Le bassinet, les calices et les vaisseaux dans le rein ont une forme schématique : ils ont été modélisés pour l’application.
-- La version mobile n’a pas été essayée sur un vrai téléphone Android.
+- L’APK n’a été essayé que sur un Android virtuel, et l’IPA n’a pas encore été lancé sur un iPhone.

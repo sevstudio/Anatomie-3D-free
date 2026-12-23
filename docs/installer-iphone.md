@@ -1,6 +1,6 @@
 # Installer Anatomie 3D sur iPhone et iPad
 
-Il faut iOS 16.4 ou plus récent, un ordinateur, un câble et un compte Apple gratuit.
+Il faut iOS 16.4 ou plus récent, un ordinateur, un câble et un compte Apple gratuit. Le fichier pèse environ 17 Mo.
 
 Apple n’accepte que les applications signées. Le fichier `anatomie-3d.ipa` ne l’est pas : chacun le signe avec son propre compte, grâce à un outil tiers. Ce guide utilise [Sideloadly](https://sideloadly.io), sous Windows ou macOS.
 
@@ -25,8 +25,8 @@ Apple n’accepte que les applications signées. Le fichier `anatomie-3d.ipa` ne
 
 Recommencez les étapes 3 à 5 avec le même compte, sans désinstaller l’application : vos données restent. Sideloadly peut le faire seul si l’ordinateur est allumé.
 
-Par prudence, exportez vos données de temps en temps, dans **Espace**, **Réglages**, **Exporter**.
+Par prudence, exportez vos données de temps en temps, dans **Espace**, **Réglages**, **Exporter**. Elles ne sont pas copiées dans iCloud : sans cet export, elles ne suivent pas sur un nouvel iPhone.
 
 ## Sans réinstaller chaque semaine
 
-L’application s’essaie aussi avec Expo Go, l’ordinateur allumé à côté : voir [Application mobile](../coffre/04%20Technique/Application%20mobile.md).
+L’application s’essaie aussi avec Expo Go, l’ordinateur allumé à côté : voir la note « Application mobile » du projet.
