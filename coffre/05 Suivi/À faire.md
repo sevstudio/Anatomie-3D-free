@@ -12,7 +12,7 @@ tags:
 - [x] Choisir la licence : GPL v3 pour le code, voir [[Modèles 3D et licences]]
 - [ ] Rendre le dépôt GitHub public
 - [ ] Essayer sur de vrais téléphones, iPhone et Android : [[Application mobile]]
-- [ ] Préparer l’APK et l’IPA
+- [x] Préparer l’APK et l’IPA : [[Application mobile]]
 - [ ] Choisir un hébergement et un nom
 
 ## Contenu

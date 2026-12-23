@@ -8,6 +8,7 @@ tags:
 
 ## 2026-12-23
 
+- APK, IPA et tutoriels d’installation. Les modèles 3D se chargent aussi hors d’Expo Go : [[Application mobile]].
 - Tympan et osselets remis avec le modèle libre OpenEar ; bassinet, calices et vaisseaux du rein modélisés par nous : [[Modèles 3D et licences]].
 - Tympan, osselets et bassinet retirés de l’atlas : leur origine est probablement non commerciale. « Moelle » écrit correctement : [[Modèles 3D et licences]].
 - Projet préparé pour GitHub, sous licence GPL v3 : [[Modèles 3D et licences]], [[Décisions]].

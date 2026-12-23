@@ -57,11 +57,16 @@ Sur l’ordinateur ralenti six fois, l’atlas s’affiche en environ 0,1 second
 - Essayé dans Expo Go sur iPhone le 23 décembre 2026 : l’application s’ouvre et les onglets marchent. Des écrans vides ont été signalés, puis corrigés.
 - **Pas vérifié** : la deuxième correction, avec `react-native-webview`, sur un vrai téléphone, le partage de fichiers, la fluidité.
 
-## Plus tard : APK et IPA
+## APK et IPA
 
-- Vérifier que les modèles se chargent dans l’application installée : ils y sont lus dans le paquet, et non sur le réseau.
-- L’IPA demande un compte Apple Developer.
-- Lire d’abord [[Modèles 3D et licences]] : la publication est concernée.
+GitHub les fabrique : onglet **Actions**, **Fichiers d’installation**, **Run workflow**. Rien ne vient ainsi de l’ordinateur. Le détail est dans `.github/workflows/installation.yml`.
+
+- **APK** : il sort signé avec la clé de test publique d’Android. Avant de le donner, il faut le signer avec la clé du projet, avec `apksigner`. Cette clé reste hors du dépôt : **sans elle, plus aucune mise à jour possible**.
+- **IPA** : il sort sans signature. Chacun le signe avec son compte Apple.
+- **Quota** : sur un dépôt privé, une minute de macOS compte pour dix.
+- **Lecture des modèles** : dans l’application installée, la page est en `file://`, où `fetch` est refusé. `telecharger`, dans `application/src/etat/hote.ts`, passe alors par `XMLHttpRequest`.
+- **Tutoriels** : `docs/installer-android.md` et `docs/installer-iphone.md`.
+- **Avant un magasin d’applications**, lire [[Modèles 3D et licences]] : la publication est concernée.
 
 ## Sources
 

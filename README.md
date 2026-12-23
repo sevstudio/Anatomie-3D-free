@@ -77,7 +77,9 @@ Pour la mettre en ligne, `npm run build` produit un dossier `dist/` à déposer 
 
 ### Sur téléphone et tablette
 
-L’application mobile s’essaie avec [Expo Go](https://expo.dev/go), sur Android et iPhone.
+Pour l’installer pour de bon : [Android](docs/installer-android.md) avec un APK, [iPhone et iPad](docs/installer-iphone.md) avec un IPA à signer soi-même.
+
+Pour la modifier ou l’essayer, elle s’ouvre avec [Expo Go](https://expo.dev/go), sur Android et iPhone.
 
 ```bash
 cd mobile

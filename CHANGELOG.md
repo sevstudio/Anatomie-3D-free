@@ -14,6 +14,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Le dét
 - Favoris, notes, progression et trophées, enregistrés sur l’appareil
 - Thèmes clair et sombre, navigation au clavier
 - Application pour téléphone et tablette, avec Expo
+- Fabrication de l’APK et de l’IPA par GitHub, et tutoriels d’installation
 
 ### À savoir
 
