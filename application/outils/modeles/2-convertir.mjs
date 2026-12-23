@@ -1,12 +1,13 @@
 // Allège, nomme et compresse les modèles pour l'application.
-// node outils/modeles/2-convertir.mjs <brut z.bin/z.json> <dossier HRA .glb> <TA2.csv> <dossier IE-Map .vtk>
+// node outils/modeles/2-convertir.mjs <brut z.bin/z.json> <dossier HRA .glb> <TA2.csv> <dossier IE-Map .vtk> <dossier OpenEar ALPHA/07_3D_Models .ply>
 import fs from 'node:fs';
 import path from 'node:path';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
-import { NOMS, HRA, OREILLE } from './noms.mjs';
+import { NOMS, HRA, OREILLE, OSSELETS } from './noms.mjs';
+import { vaisseauxDuRein, bassinetDuRein } from './rein-vaisseaux.mjs';
 import { couleur, hex } from './couleurs.mjs';
 
-const [BRUT, DHRA, TA2, DOREILLE] = process.argv.slice(2);
+const [BRUT, DHRA, TA2, DOREILLE, DOPENEAR] = process.argv.slice(2);
 const SORTIE = path.resolve(import.meta.dirname, '../../public/modeles');
 const DONNEES = path.resolve(import.meta.dirname, '../../src/donnees');
 await Promise.all([MeshoptEncoder.ready, MeshoptSimplifier.ready]);
@@ -143,7 +144,31 @@ function bornes(...ps) {
     }
     for (const { r, c, l } of groupes.values()) sources.push({
       nom: r[3], sys, cote: c, noms: { fr: r[1], la: r[2], en: r[3] }, groupe: GROUPE[k],
-      lire() { const { p, t } = fusionner(l); return { p: (sys === 'femme' ? femme : sys === 'digestif' ? grele : homme)(p), t, c: Array(t.length / 3).fill(couleur(sys, k, r[3])) }; },
+      lire() {
+        const { p, t } = fusionner(l); return { p: (sys === 'femme' ? femme : sys === 'digestif' ? grele : homme)(p), t, c: Array(t.length / 3).fill(couleur(sys, k, r[3])) };
+      },
+    });
+  }
+  for (const c of ['left', 'right']) sources.push({
+    nom: 'Renal pelvis', sys: 'urinaire', cote: c === 'left' ? 'g' : 'd', noms: { fr: 'Bassinet / pelvis rénal', la: 'Pelvis renalis', en: 'Renal pelvis' }, groupe: 'Rein', schema: true,
+    lire() {
+      const { p, t } = bassinetDuRein({ papilles: lireGlb(path.join(DHRA, `kidney-male-${c}.glb`)).filter((x) => /papilla/.test(x.nom)).map((x) => homme(x.p)), uretere: sources.find((s) => s.nom === `Ureter.${c[0]}`).lire().p });
+      return { p, t, c: Array(t.length / 3).fill(couleur('urinaire', 'kidney-male', 'Renal pelvis')) };
+    },
+  });
+  for (const cote of ['left', 'right']) for (const veine of [false, true]) {
+    const nom = `Intrarenal ${veine ? 'veins' : 'arteries'} of ${cote} kidney`, Cote = cote === 'left' ? 'Left' : 'Right', sys = veine ? 'veines' : 'arteres';
+    sources.push({
+      nom, sys, cote: '', noms: nommer(nom), region: 'abdomen', schema: true, parents: [`${Cote} renal ${veine ? 'vein' : 'artery'}`],
+      lire() {
+        const rein = lireGlb(path.join(DHRA, `kidney-male-${cote}.glb`)).map((x) => ({ nom: x.nom, p: homme(x.p) }));
+        const pyramides = rein.filter((x) => /pyramid/.test(x.nom)).map((x) => ({ pyramide: x.p, papille: rein.find((y) => new RegExp(`papilla.*_${x.nom.at(-1)}$`).test(y.nom)).p }));
+        const re = veine ? new RegExp(`^${Cote} renal vein$`) : new RegExp(`^(Anterior|Posterior) branch of renal artery\\.${cote[0]}$`);
+        // Le bout latéral du vaisseau de Z-Anatomy, là où il entre dans le rein.
+        const departs = sources.filter((s) => s.s && re.test(s.nom)).flatMap((s) => { const p = s.lire().p, q = []; let m = 0; for (let i = 0; i < p.length; i += 3) m = Math.max(m, Math.abs(p[i])); for (let i = 0; i < p.length; i += 3) if (Math.abs(p[i]) > m - (veine ? 0.002 : 0.02)) q.push([p[i], p[i + 1], p[i + 2]]); return q; });
+        const { p, t } = vaisseauxDuRein({ pyramides, capsule: rein.find((x) => /capsule/.test(x.nom)).p, departs, veine });
+        return { p, t, c: Array(t.length / 3).fill(couleur(sys, veine ? 'Vein' : 'Artery', nom)) };
+      },
     });
   }
 }
@@ -164,6 +189,29 @@ for (const [fichiers, fr, la, en, groupe] of OREILLE) for (const c of ['d', 'g']
     for (let i = 0; i < p.length; i += 3) { q[i] = s * (-0.0354 - p[i] / 1000); q[i + 1] = 1.5813 + p[i + 2] / 1000; q[i + 2] = -0.0077 + p[i + 1] / 1000; }
     if (c === 'g') for (let i = 0; i < t.length; i += 3) [t[i], t[i + 1]] = [t[i + 1], t[i]];
     return { p: q, t, c: Array(t.length / 3).fill(couleur('sens', 'oreille', en)) };
+  },
+});
+
+/** Maillage PLY binaire : sommets x, y, z flottants et triangles. */
+function lirePly(f) {
+  const b = fs.readFileSync(f), fin = b.indexOf('end_header') + 11, h = b.toString('latin1', 0, fin), n = +h.match(/element vertex (\d+)/)[1], m = +h.match(/element face (\d+)/)[1];
+  const p = new Float32Array(n * 3), t = new Uint32Array(m * 3), o = fin + n * 12;
+  if (!/little_endian/.test(h) || b.length !== o + m * 13) throw new Error('PLY inattendu : ' + f);
+  for (let i = 0; i < p.length; i++) p[i] = b.readFloatLE(fin + i * 4);
+  for (let i = 0; i < m; i++) for (let a = 0; a < 3; a++) t[i * 3 + a] = b.readUInt32LE(o + i * 13 + 1 + a * 4);
+  return { p, t };
+}
+// OpenEar, sujet ALPHA, oreille droite. Calée sur l'oreille interne d'IE-Map d'après les rampes de la cochlée et les canaux : écart médian de 0,2 mm.
+const CALE = { c: [26.0538, 17.179, 33.6144], m: [[-0.0024228, -0.4334258, 0.901186], [0.9771088, -0.192733, -0.0900682], [0.2127262, 0.8803386, 0.4239711]], t: [-38.5121, 1579.8, -4.0481] };
+const osselet = {};
+for (const [fichier, nom, sys, materiau, groupe] of OSSELETS) for (const c of ['d', 'g']) sources.push({
+  nom, sys, cote: c, noms: nommer(nom), groupe, region: 'tete',
+  lire() {
+    const { p, t } = lirePly(path.join(DOPENEAR, fichier + '.ply')), q = new Float32Array(p.length);
+    for (let i = 0; i < p.length; i += 3) for (let a = 0; a < 3; a++) q[i + a] = (CALE.t[a] + CALE.m[a].reduce((s, v, k) => s + v * (p[i + k] - CALE.c[k]), 0)) / 1000;
+    if (c === 'd') osselet[nom] = q;
+    else { for (let i = 0; i < q.length; i += 3) q[i] = -q[i]; for (let i = 0; i < t.length; i += 3) [t[i], t[i + 1]] = [t[i + 1], t[i]]; }
+    return { p: q, t, c: Array(t.length / 3).fill(couleur(sys, materiau, nom)) };
   },
 });
 
@@ -228,8 +276,8 @@ for (const [sys, liste] of parSys) {
     const id = `${sys === 'insertions' ? 'ins-' : sys === 'femme' ? 'f-' : ''}${slug(s.noms.en)}`;
     if (!structures.has(id)) {
       const parents = (s.parents ?? []).map((p) => chercher(p)?.[0]).filter(Boolean).map((x) => maj(x.split('|')[0].trim()));
-      const region = !s.s ? (s.groupe === 'Sein' ? 'thorax' : s.groupe === 'Rein' || s.sys === 'digestif' ? 'abdomen' : s.sys === 'sens' ? 'tete' : 'bassin') : regionDe(s.s, centre);
-      structures.set(id, { id, ...s.noms, sys, region, groupe: s.groupe ?? (/valve atrioventriculaire gauche/.test(s.noms.fr) ? 'Valve atrioventriculaire gauche' : parents.find((p) => p.toLowerCase() !== s.noms.fr.toLowerCase())) ?? '' });
+      const region = s.region ? s.region : !s.s ? (s.groupe === 'Sein' ? 'thorax' : s.groupe === 'Rein' || s.sys === 'digestif' ? 'abdomen' : s.sys === 'sens' ? 'tete' : 'bassin') : regionDe(s.s, centre);
+      structures.set(id, { id, ...s.noms, sys, region, groupe: s.groupe ?? (/valve atrioventriculaire gauche/.test(s.noms.fr) ? 'Valve atrioventriculaire gauche' : parents.find((p) => p.toLowerCase() !== s.noms.fr.toLowerCase())) ?? '', ...(s.schema && { schema: true }) });
     }
     // Un même nom peut exister dans deux systèmes : l'instance renvoie à la première structure rencontrée.
     const role = sys === 'insertions' ? [/\.e\d*[lr]?$/.test(s.nom) || /^End/.test(s.s.materiaux[0] ?? '') ? 't' : 'o', slug(nommer(s.s.parents[0] ?? '').en)] : [];
@@ -252,6 +300,21 @@ for (const r of z.reperes) {
   if (!structures.has(hote)) { perdus.add(r.hote); continue; }
   const n = nommer(r.nom);
   reperes.push({ id: 'r-' + slug(n.en), ...n, hote, cote: cote(r.hote) || cote(r.nom), p: r.p.map(arr) });
+}
+// Les repères des osselets sont recalculés sur les os d'OpenEar, d'après leur définition anatomique.
+{
+  const pts = (n) => Array.from({ length: osselet[n].length / 3 }, (_, i) => [...osselet[n].subarray(i * 3, i * 3 + 3)]), M = pts('Malleus'), I = pts('Incus'), S = pts('Stapes');
+  const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), moy = (l) => [0, 1, 2].map((a) => l.reduce((s, v) => s + v[a], 0) / l.length);
+  const max = (l, f) => l.reduce((a, v) => (f(v) > f(a) ? v : a)), pres = (l, q) => max(l, (v) => -d(v, q)), entre = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+  const contact = (A, B) => pres(A, moy(A.map((v) => [d(v, pres(B, v)), v]).sort((x, y) => x[0] - y[0]).slice(0, 30).map((x) => x[1])));
+  const tete = max(M, (v) => v[1]), ombilic = max(M, (v) => d(v, tete)), axe = (v) => { let s = 0, n = 0; for (let a = 0; a < 3; a++) { s += (v[a] - tete[a]) * (ombilic[a] - tete[a]); n += (ombilic[a] - tete[a]) ** 2; } return s / n; }, ecart = (v, a) => v[a] - entre(tete, ombilic, axe(v))[a], col = M.filter((v) => axe(v) > 0.3 && axe(v) < 0.65);
+  const im = contact(I, M), is = contact(I, S), si = contact(S, I), platine = pres(S, moy([...S].sort((a, b) => d(b, si) - d(a, si)).slice(0, S.length / 4))), mi = S.filter((v) => Math.abs(d(v, si) / d(platine, si) - 0.5) < 0.15), corps = max(I.filter((v) => d(v, im) < 0.0035 && d(v, im) > 0.0015 && v[1] > im[1]), (v) => -v[0]);
+  for (const [nom, hote, p] of [
+    ['Head of malleus', 'Malleus', tete], ['Articular facet of head of malleus', 'Malleus', contact(M, I)], ['Neck of malleus', 'Malleus', pres(M, entre(tete, ombilic, 0.4))], ['Handle of malleus', 'Malleus', pres(M, entre(tete, ombilic, 0.8))],
+    ['Lateral process of malleus', 'Malleus', max(col, (v) => -ecart(v, 0))], ['Anterior process of malleus', 'Malleus', max(col, (v) => ecart(v, 2))],
+    ['Body of incus', 'Incus', corps], ['Articular facet for malleus', 'Incus', im], ['Long limb of incus', 'Incus', pres(I, entre(corps, is, 0.55))], ['Lenticular process of incus', 'Incus', is], ['Articular facet for stapes', 'Incus', max(I.filter((v) => d(v, is) < 0.0007), (v) => v[0])],
+    ['Stapes', 'Stapes', pres(S, entre(si, platine, 0.12))], ['Articular facet of head of stapes', 'Stapes', si], ['Base of stapes', 'Stapes', platine], ['Anterior limb of stapes', 'Stapes', max(mi, (v) => v[2])], ['Posterior limb of stapes', 'Stapes', max(mi, (v) => -v[2])],
+  ]) { const n = nommer(nom); reperes.push({ id: 'r-' + slug(n.en), ...n, hote: slug(hote), cote: 'd', p: p.map(arr) }); }
 }
 fs.writeFileSync(path.join(SORTIE, 'index.json'), JSON.stringify({ palette, systemes }));
 fs.writeFileSync(path.join(DONNEES, 'structures.json'), JSON.stringify([...structures.values()]));

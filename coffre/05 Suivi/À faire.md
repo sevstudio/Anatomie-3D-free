@@ -21,7 +21,7 @@ tags:
 - [ ] Écrire plus de questions : [[Quiz QCM]]
 - [x] Remplacer les quatre questions en double : [[Quiz QCM]]
 - [x] Trouver un modèle libre d’oreille interne et d’iléum
-- [ ] Trouver un modèle libre du tympan, des osselets et du bassinet : [[Modèles 3D et licences]]
+- [x] Trouver un modèle libre du tympan et des osselets, modéliser le bassinet : [[Modèles 3D et licences]]
 - [ ] Ajouter de vraies images de scanner et d’IRM : [[Coupes]]
 
 ## Idées

@@ -349,6 +349,8 @@ rattachement = {}
 for o, b in APPARTENANCE.items():
     cote = {"l": "g", "r": "d"}.get(o[-1], "") if re.search(r"\.[lr]$", o) else ""
     rattachement[f"{slug(o)}|{cote}"] = b
+# Les osselets d'OpenEar ne sont pas dans la scène Blender : ils suivent le crâne.
+rattachement |= {f"{n}|{c}": "crane" for n in ("malleus", "incus", "stapes") for c in "gd"}
 os.makedirs(os.path.dirname(SORTIE_JSON), exist_ok=True)
 json.dump({"os": rattachement, "mouvements": export}, open(SORTIE_JSON, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 print("JSON", os.path.getsize(SORTIE_JSON) // 1024, "Ko")

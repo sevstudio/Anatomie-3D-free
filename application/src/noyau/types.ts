@@ -4,7 +4,7 @@ export type IdSysteme =
 export type IdRegion = 'tete' | 'cou' | 'thorax' | 'dos' | 'abdomen' | 'bassin' | 'membre-superieur' | 'membre-inferieur';
 export type Cote = 'g' | 'd' | '';
 
-export interface Structure { id: string; fr: string; la: string; en: string; sys: IdSysteme; region: IdRegion; groupe: string }
+export interface Structure { id: string; fr: string; la: string; en: string; sys: IdSysteme; region: IdRegion; groupe: string; schema?: true }
 export interface Repere { id: string; fr: string; la: string; en: string; hote: string; cote: Cote; p: [number, number, number] }
 export interface Section { id: string; titre: string; html: string; texte: string }
 export interface Chapitre { id: string; titre: string; intro: string; sections: Section[] }

@@ -19,6 +19,7 @@ export function Fiche({ id, cote, repere, insertions, onRepere, onStructure }: {
     <div className="fiche">
       <p className="legende"><i style={{ background: SYSTEMES.find((x) => x.id === s.sys)!.couleur }} />{NOM_SYSTEME[s.sys]} · {NOM_REGION[s.region]}{cote && ` · côté ${COTES[cote] === 'droite' ? 'droit' : 'gauche'}`}</p>
       {(etat.latin && s.la || etat.anglais) && <dl className="noms">{etat.latin && s.la && <div><dt>Latin</dt><dd lang="la">{s.la}</dd></div>}{etat.anglais && <div><dt>Anglais</dt><dd lang="en">{s.en}</dd></div>}</dl>}
+      {s.schema && <p>Forme schématique, modélisée pour cette application.</p>}
       {s.groupe && <p className="appartient">Fait partie de : {s.groupe}</p>}
       {fiches.map((f, i) => (
         <section key={i}>

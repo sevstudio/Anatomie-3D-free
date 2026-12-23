@@ -30,7 +30,7 @@ Beaucoup d’étudiants en médecine cherchent une application d’anatomie en 3
 
 | | |
 | --- | --- |
-| **Atlas 3D** | 1 999 structures, 19 systèmes à afficher ou masquer, dissection couche par couche, repères nommés, noms en français, et en latin pour presque toutes |
+| **Atlas 3D** | 2 008 structures, 19 systèmes à afficher ou masquer, dissection couche par couche, repères nommés, noms en français, et en latin pour presque toutes |
 | **Coupes** | Axiales, coronales et sagittales, calculées dans le modèle, en couleur ou en gris comme un scanner |
 | **Animations** | 44 mouvements des articulations et 6 schémas, avec le plan, l’axe, l’amplitude et les muscles moteurs |
 | **Cours** | 11 chapitres et 86 sections, reliés au modèle 3D |
@@ -95,7 +95,7 @@ Scannez ensuite le code QR. La marche à suivre complète, dont le compte Expo d
 ```mermaid
 flowchart LR
   N["Notes du cours<br/>coffre/"] -->|npm run contenu| D["Données JSON"]
-  M["Modèles libres<br/>Z-Anatomy, HRA, IE-Map"] -->|Blender puis Node| G["Modèles compressés"]
+  M["Modèles libres<br/>Z-Anatomy, HRA, IE-Map, OpenEar"] -->|Blender puis Node| G["Modèles compressés"]
   D --> W["Application web<br/>React et Three.js"]
   G --> W
   W -->|mêmes écrans| T["Téléphone et tablette<br/>Expo"]
@@ -121,4 +121,4 @@ Vous n’avez pas besoin de savoir programmer. Relire une section du cours est l
 
 L’application est fournie sans aucune garantie. Elle a été écrite avec l’aide d’une IA, y compris une grande partie du code.
 
-Merci à [Z-Anatomy](https://www.z-anatomy.com), à [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), au [Human Reference Atlas](https://humanatlas.io) et à [IE-Map](https://doi.org/10.1038/s41598-021-82716-0) : sans leurs modèles ouverts, cette application n’existerait pas.
+Merci à [Z-Anatomy](https://www.z-anatomy.com), à [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), au [Human Reference Atlas](https://humanatlas.io), à [IE-Map](https://doi.org/10.1038/s41598-021-82716-0) et à [OpenEar](https://doi.org/10.1038/sdata.2018.297) : sans leurs modèles ouverts, cette application n’existerait pas.

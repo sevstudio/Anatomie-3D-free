@@ -72,7 +72,7 @@ export function Atlas({ route }: { route: Route }) {
       setSystemes((l) => (l.includes(s.sys) ? l : s.sys === 'femme' ? ['femme'] : [...new Set<IdSysteme>(['os', s.sys])]));
       setRegion(''); setCote('');
       const r = p.get('repere'); setRepere(r);
-      setSelection({ id: s.id, cote: '' }); setMode(s.sys === 'os' && !r ? 'normal' : 'fantome'); setFichePliee(false);
+      setSelection({ id: s.id, cote: '' }); setMode(s.sys === 'os' && !r && !s.groupe.startsWith('Osselets') ? 'normal' : 'fantome'); setFichePliee(false);
       aCadrer.current = { filtre: (i) => i.id === s.id };
       if (moyen) setPanneau(null);
     } else {

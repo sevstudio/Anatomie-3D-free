@@ -21,7 +21,7 @@ Tout sur la structure choisie.
 
 ## Idées pour la suite
 
-- Compléter les fiches : 341 structures sur 1 999 ont un tableau de cours
+- Compléter les fiches : 341 structures sur 2 008 ont un tableau de cours
 
 ## Liens
 

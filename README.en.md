@@ -21,7 +21,7 @@ Many medical students look for a 3D anatomy app and cannot find a free one. Anat
 
 ## What it does
 
-- **3D atlas**: 1,999 structures in 19 systems, dissection, named landmarks, French names, and Latin ones for almost all
+- **3D atlas**: 2,008 structures in 19 systems, dissection, named landmarks, French names, and Latin ones for almost all
 - **Sections**: axial, coronal and sagittal cuts computed from the model
 - **Animations**: 44 joint movements and 6 diagrams
 - **Course**: 11 chapters and 86 sections linked to the model

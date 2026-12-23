@@ -169,3 +169,11 @@ export const OREILLE = [
   [['ls_Hsapiens_Al'], 'Ampoule du conduit latéral', 'Ampulla membranacea lateralis', 'Lateral membranous ampulla', 'Labyrinthe'],
   [['ls_Hsapiens_Ap'], 'Ampoule du conduit postérieur', 'Ampulla membranacea posterior', 'Posterior membranous ampulla', 'Labyrinthe'],
 ];
+
+/** Oreille moyenne d'OpenEar : fichier, nom anglais, système, matière, groupe. */
+export const OSSELETS = [
+  ['Malleus', 'Malleus', 'os', 'Bone-1', 'Osselets de l’ouïe'],
+  ['Incus', 'Incus', 'os', 'Bone-1', 'Osselets de l’ouïe'],
+  ['Stapes', 'Stapes', 'os', 'Bone-1', 'Osselets de l’ouïe'],
+  ['Tympanic_Membrane', 'Tympanic membrane', 'sens', 'Ligament', 'Oreille externe'],
+];

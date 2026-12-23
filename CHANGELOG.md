@@ -6,7 +6,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Le dét
 
 ### Ajouté
 
-- Atlas 3D : 1 999 structures, 19 systèmes, dissection, repères, fiches, recherche, vues enregistrées
+- Atlas 3D : 2 008 structures, 19 systèmes, dissection, repères, fiches, recherche, vues enregistrées
 - Coupes axiales, coronales et sagittales
 - 44 mouvements articulaires et 6 schémas d’articulations
 - Cours de 11 chapitres, relié au modèle
@@ -18,5 +18,5 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Le dét
 ### À savoir
 
 - Le cours et les quiz ont été générés par une IA et n’ont pas été relus par un enseignant.
-- Le tympan, les osselets de l’oreille et le bassinet du rein manquent : aucun modèle libre n’a encore été trouvé.
+- Le bassinet, les calices et les vaisseaux dans le rein ont une forme schématique : ils ont été modélisés pour l’application.
 - La version mobile n’a pas été essayée sur un vrai téléphone Android.

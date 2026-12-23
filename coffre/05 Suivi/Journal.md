@@ -8,6 +8,7 @@ tags:
 
 ## 2026-12-23
 
+- Tympan et osselets remis avec le modèle libre OpenEar ; bassinet, calices et vaisseaux du rein modélisés par nous : [[Modèles 3D et licences]].
 - Tympan, osselets et bassinet retirés de l’atlas : leur origine est probablement non commerciale. « Moelle » écrit correctement : [[Modèles 3D et licences]].
 - Projet préparé pour GitHub, sous licence GPL v3 : [[Modèles 3D et licences]], [[Décisions]].
 - Deuxième correction des écrans vides sur iPhone : autre vue web, et adresse de page fixe : [[Application mobile]].

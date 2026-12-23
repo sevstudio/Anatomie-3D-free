@@ -25,5 +25,6 @@ tags:
 | 2026-12-23 | Code sous GPL v3, modèles 3D sous leurs propres licences | Toute version modifiée et distribuée reste libre : [[Modèles 3D et licences]] |
 | 2026-12-23 | Fichiers `.blend` hors du dépôt | Ils contiennent des chemins de l’ordinateur, et les scripts les refont |
 | 2026-12-23 | Tympan, osselets, bassinet et vaisseaux dans le rein retirés | Ils viennent probablement de modèles non commerciaux : [[Modèles 3D et licences]] |
+| 2026-12-23 | Tympan et osselets repris d’OpenEar ; bassinet et vaisseaux du rein modélisés par nous | Aucune structure ne doit manquer. OpenEar est en CC BY 4.0 : [[Modèles 3D et licences]] |
 
 Retour : [[Suivi]] · Voir aussi [[Architecture]]

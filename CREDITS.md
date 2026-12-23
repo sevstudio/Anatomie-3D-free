@@ -14,6 +14,8 @@ Ils se trouvent dans `application/public/modeles/`. En sont aussi tirés : les i
 | « Cranial Nerves and Foramina », University of Dundee, CAHID | Modèle de référence cité par Z-Anatomy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Voir Z-Anatomy |
 | [Human Reference Atlas](https://humanatlas.io/3d-reference-library), HuBMAP | Reins, jéjunum et iléum, utérus, ovaires, trompes, seins, bassin et vessie féminins | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Allégés, mis à l’échelle |
 | [IE-Map](https://doi.org/10.1038/s41598-021-82716-0), Ahmadi, Raiser, Rühl et al., 2021 ([fichiers](https://zenodo.org/records/10625570)), avec des surfaces de [David et al., 2016](https://doi.org/10.1038/srep32772) | Oreille interne | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Allégée, placée dans le crâne, reflétée à gauche |
+| [OpenEar](https://doi.org/10.1038/sdata.2018.297), Sieber et al., 2019 ([fichiers](https://doi.org/10.5281/zenodo.1473724)), oreille « Alpha » | Tympan, marteau, enclume, étrier | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Allégés, calés sur l’oreille interne, reflétés à gauche ; repères placés par nous |
+| Anatomie 3D | Bassinet, calices et vaisseaux dans le rein, calculés par `application/outils/modeles/rein-vaisseaux.mjs` | CC BY-SA 4.0 | Formes schématiques, qui suivent les papilles et les pyramides du Human Reference Atlas |
 
 **Les modèles modifiés tirés de Z-Anatomy restent sous CC BY-SA 4.0.** Si vous les réutilisez, citez les sources et gardez cette licence.
 
@@ -23,8 +25,8 @@ Version utilisée : le fichier `Startup.blend` daté du 2 mai 2023, télécharg�
 
 Z-Anatomy cite deux modèles de référence réservés à un usage non commercial : « Kidney » (Lissie Cowley) et « Anatomy of the Inner Ear » (University of Dundee School of Medicine). Le script `application/outils/modeles/1-exporter-z-anatomy.py` écarte les pièces qui en viennent, ou qui en viennent probablement :
 
-- le rein, l’oreille interne : remplacés par les modèles ci-dessus ;
-- le bassinet, les vaisseaux dans le rein, le tympan, les osselets : pas encore remplacés, ils manquent dans l’atlas.
+- le rein, l’oreille interne, le tympan, les osselets : remplacés par les modèles libres ci-dessus ;
+- le bassinet et les vaisseaux dans le rein : aucun modèle libre convenable trouvé, ils ont été modélisés pour ce projet.
 
 Les auteurs de Z-Anatomy demandent que le code d’une application construite autour de leur modèle soit partagé. C’est le cas ici. Leurs conditions sont citées dans [Modèles 3D et licences](coffre/04%20Technique/Mod%C3%A8les%203D%20et%20licences.md).
 
