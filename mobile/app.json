@@ -12,6 +12,7 @@
     },
     "android": {
       "package": "org.anatomie3d.mobile",
+      "allowBackup": false,
       "permissions": [],
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",

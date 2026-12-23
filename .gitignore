@@ -26,3 +26,11 @@ Thumbs.db
 
 # Modèle fourni par Expo, sans rapport avec notre organisation
 /mobile/AGENTS.md
+
+# Fichiers d’installation et clés de signature : jamais dans le dépôt
+*.apk
+*.ipa
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
