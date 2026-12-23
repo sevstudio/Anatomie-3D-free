@@ -40,7 +40,7 @@ Textes générés par une IA et non relus par un enseignant. Des faits ont été
 
 ## Logiciels et police
 
-React, Three.js, meshoptimizer, marked, Expo, React Native (MIT), Lucide (ISC), Vite et Vitest (MIT), TypeScript et Playwright (Apache 2.0), police Atkinson Hyperlegible Next (OFL). Ils ne sont pas copiés dans ce dépôt : `npm install` les télécharge.
+React, Three.js, meshoptimizer, marked, Expo, React Native (MIT), Lucide (ISC), Vite et Vitest (MIT), TypeScript et Playwright (Apache 2.0), police Atkinson Hyperlegible Next (OFL). Ils ne sont pas copiés dans ce dépôt : `npm install` les télécharge. Leurs textes de licence sont livrés avec l’application, dans `application/public/licences.txt`, refait par `npm run licences`.
 
 ## Autres applications
 

@@ -8,13 +8,14 @@ tags:
 
 # Version web
 
-Le site complet tient dans `application/dist`, produit par `npm run build`. Aucun serveur n’est nécessaire : ce sont de simples fichiers, 59 pour 13,6 Mo.
+Le site complet tient dans `application/dist`, produit par `npm run build`. Aucun serveur n’est nécessaire : ce sont de simples fichiers, 60 pour 13,6 Mo.
 
 ## Sans Internet
 
 `public/sw.js` copie tout le site sur l’appareil à la première visite, soit environ 10 Mo téléchargés. `vite.config.ts` lui donne la liste des fichiers et leur empreinte à chaque compilation.
 
 - **Mise à jour** : seuls les fichiers changés sont repris. La nouvelle version attend que l’application soit fermée, pour ne pas mélanger deux versions.
+- **iPhone plus anciens** : `tsconfig.json` s’arrête à ES2023, pour refuser les fonctions absentes d’iOS 16.4 comme `Map.groupBy`.
 - **État** : Espace, Réglages dit si la copie est terminée.
 
 ## Écran d’accueil

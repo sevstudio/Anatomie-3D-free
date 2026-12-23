@@ -42,7 +42,7 @@ npm run dev
 
 To develop on a phone or tablet, run `npm install` then `npm start` in `mobile/` and scan the QR code with [Expo Go](https://expo.dev/go).
 
-There is no ready-made download or hosted site yet. To make your own, fork this repository and run **Fichiers d’installation** (Android APK, unsigned iOS IPA) or **Site** (GitHub Pages) from the Actions tab. The install guides, in French, are in [`docs/`](docs). The APK has only been tried on a virtual Android phone, and the IPA has never been launched on an iPhone.
+There is no ready-made download or hosted site yet. To make your own, fork this repository and run **Fichiers d’installation** (Android APK, unsigned iOS IPA) or **Site** (GitHub Pages) from the Actions tab. On iPhone, the site can be added to the home screen and used offline, or the IPA can be installed with SideStore. The install guides, in French, are in [`docs/`](docs). The APK has only been tried on a virtual Android phone, and the IPA has never been launched on an iPhone.
 
 ## License
 

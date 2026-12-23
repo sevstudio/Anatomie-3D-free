@@ -5,6 +5,7 @@ import { aReprendre, compter, depuisCle, examen, type Genre, PORTEE_LIBRE, SYSTE
 import { aire, dansBoucles, trancher } from '../src/noyau/coupe';
 import { chercher } from '../src/noyau/recherche';
 import { CARTES, COURS, FICHES, PAR_ID, REPERES, SECTIONS, STRUCTURES } from '../src/noyau/donnees';
+import { grouper } from '../src/noyau/grouper';
 import { analyser } from '../src/etat/route';
 import type { Modele } from '../src/scene/modeles';
 
@@ -98,4 +99,8 @@ describe('sauvegarde', () => {
   it('compte les jours d’affilée', () => { const j = new Date(2026, 2, 2); expect(m.serie(['2026-02-27', '2026-02-28', '2026-03-01'], j)).toBe(3); expect(m.serie(['2026-02-27'], j)).toBe(0); });
   it('retire une erreur une fois corrigée', () => { m.noterReponse('qcm:x', false); expect(m.lireEtat().erreurs['qcm:x']).toBeGreaterThan(0); m.noterReponse('qcm:x', true); expect(m.lireEtat().erreurs).toEqual({}); });
   it('calcule les trophées sur un état vide', () => { for (const x of t.trophees(m.VIDE)) { expect(x.fait).toBe(0); expect(x.total).toBeGreaterThan(0); } });
+});
+
+it('grouper range par clé, dans l’ordre d’arrivée', () => {
+  expect([...grouper([3, 1, 4, 6], (n) => n % 2)]).toEqual([[1, [3, 1]], [0, [4, 6]]]);
 });

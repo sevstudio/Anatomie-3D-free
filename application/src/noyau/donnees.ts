@@ -4,6 +4,7 @@ import fichesJson from '../donnees/fiches.json';
 import reperesJson from '../donnees/reperes.json';
 import structuresJson from '../donnees/structures.json';
 import type { Carte, Chapitre, Fiche, IdRegion, IdSysteme, MiseEnOrdre, QuestionQcm, Repere, Structure } from './types';
+import { grouper } from './grouper';
 
 export const STRUCTURES = structuresJson as Structure[];
 export const COURS = coursJson as Chapitre[];
@@ -16,7 +17,7 @@ export const MENTIONS = fichesJson.mentions as unknown as Record<string, string[
 export const PAR_ID = new Map(STRUCTURES.map((s) => [s.id, s]));
 // Un point qui porte le nom de sa structure n'est pas un repère.
 export const REPERES = (reperesJson as unknown as Repere[]).filter((r) => r.fr !== PAR_ID.get(r.hote)?.fr).sort((a, b) => a.fr.localeCompare(b.fr, 'fr'));
-export const REPERES_PAR_HOTE = Map.groupBy(REPERES, (r) => r.hote);
+export const REPERES_PAR_HOTE = grouper(REPERES, (r) => r.hote);
 export const SECTIONS = new Map(COURS.flatMap((c) => c.sections.map((s) => [s.id, { ...s, chapitre: c }] as const)));
 
 export const SYSTEMES: { id: IdSysteme; nom: string; couleur: string }[] = [

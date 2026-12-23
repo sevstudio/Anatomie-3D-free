@@ -8,6 +8,7 @@ tags:
 
 ## 2026-12-23
 
+- Corrigé après une relecture complète : l’application ne démarrait pas avant iOS 17.4, et le site ne se rouvrait pas sans Internet chez certains hébergeurs. Licences des bibliothèques et lien vers le code ajoutés : [[Version web]].
 - README, sécurité et formulaires mis à jour avec les nouvelles façons d’installer : [[Version web]], [[Application mobile]].
 - Version web prête pour l’écran d’accueil, entière sans Internet, et tutoriel iPhone avec deux solutions : [[Version web]].
 - APK, IPA et tutoriels d’installation. Les modèles 3D se chargent aussi hors d’Expo Go : [[Application mobile]].

@@ -11,6 +11,7 @@
     "preview": "vite preview --open",
     "test": "vitest run",
     "contenu": "node outils/contenu.mjs",
+    "licences": "node outils/licences.mjs",
     "verifier-coffre": "node outils/verifier-coffre.mjs"
   },
   "dependencies": {

@@ -1,6 +1,6 @@
 # Sécurité
 
-Anatomie 3D n’a ni compte ni serveur : la progression, les notes et les réglages restent sur l’appareil. Elles ne partent ni dans la sauvegarde Google, ni dans celle d’iCloud, sauf si vous exportez le fichier vous-même. Le risque principal est une faille dans l’affichage du contenu ou dans une dépendance.
+Anatomie 3D n’a ni compte ni serveur : la progression, les notes et les réglages restent sur l’appareil. L’application installée les écarte aussi des sauvegardes de Google et d’iCloud. Le risque principal est une faille dans l’affichage du contenu ou dans une dépendance.
 
 ## Signaler une faille
 

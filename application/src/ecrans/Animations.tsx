@@ -13,6 +13,7 @@ import { Visionneuse } from '../scene/Visionneuse';
 import { Choix, Retour } from '../ui/commun';
 import { useEtroit } from '../ui/ecran';
 import { ACCENT_3D } from './Atlas';
+import { grouper } from '../noyau/grouper';
 
 const TYPES = ['plane', 'ginglyme', 'trochoide', 'ellipsoide', 'selle', 'spheroide'];
 const cartesTypes = CARTES.filter((c) => c.type === 'Synoviale');
@@ -47,7 +48,7 @@ export function Animations({ route }: { route: Route }) {
   useEffect(() => { setErreur(false); Promise.all([chargerAnimations(), chargerSchemas()]).then(([a, s]) => { setDonnees(a); setSchemas(s); }, () => setErreur(true)); }, [essai]);
   const mvt = donnees?.mouvements.find((m) => m.id === demande), type = TYPES.indexOf(demande.replace('type-', ''));
   useEffect(() => { document.querySelector('.animations .sommaire [aria-current=true]')?.scrollIntoView({ block: 'nearest' }); }, [demande, donnees]);
-  const groupes = useMemo(() => [...Map.groupBy(donnees?.mouvements ?? [], (m) => m.groupe)], [donnees]);
+  const groupes = useMemo(() => [...grouper(donnees?.mouvements ?? [], (m) => m.groupe)], [donnees]);
   const choisi = mvt ?? (type < 0 && !etroit ? donnees?.mouvements[0] : undefined);
   if (erreur) return <div className="page"><h1>Animations</h1><p role="alert">Les animations n’ont pas pu être chargées.</p><button className="bouton" onClick={() => setEssai((n) => n + 1)}>Réessayer</button></div>;
   if (!donnees || !schemas) return <p className="etat-scene" role="status"><span className="tournis" />Chargement des animations…</p>;

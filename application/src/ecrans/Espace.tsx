@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Trash2 } from 'lucide-react';
-import { hote } from '../etat/hote';
+import { hote, telecharger as lireFichier } from '../etat/hote';
 import { lireEtat, modifier, serie, stockageEnPanne, useEtat, valider, VIDE } from '../etat/magasin';
 import type { Route } from '../etat/route';
 import { NOM_GENRE } from '../etat/seance';
 import { COURS, PAR_ID, SECTIONS } from '../noyau/donnees';
+import { grouper } from '../noyau/grouper';
 import { trophees } from '../noyau/trophees';
 import { BoutonIcone, Choix, Jauge, telecharger } from '../ui/commun';
 
@@ -38,7 +39,7 @@ function Vues() {
   return <ul className="liens lignes">{vues.toReversed().map((v) => <li key={v.id}><a href={`#/atlas?vue=${v.id}`}>{v.nom}</a> <small>{date(v.date)}</small><BoutonIcone nom={`Supprimer ${v.nom}`} onClick={() => { if (confirm(`Supprimer la vue « ${v.nom} » ?`)) modifier((e) => ({ vues: e.vues.filter((x) => x.id !== v.id) })); }}><Trash2 size={18} /></BoutonIcone></li>)}</ul>;
 }
 function Progression() {
-  const e = useEtat(), genres = [...Map.groupBy(e.scores, (s) => s.genre)].map(([g, l]) => ({ g, n: l.reduce((a, s) => a + s.total, 0), b: l.reduce((a, s) => a + s.bons, 0) })), t = trophees(e);
+  const e = useEtat(), genres = [...grouper(e.scores, (s) => s.genre)].map(([g, l]) => ({ g, n: l.reduce((a, s) => a + s.total, 0), b: l.reduce((a, s) => a + s.bons, 0) })), t = trophees(e);
   const sections = COURS.reduce((a, c) => a + c.sections.length, 0), jours = serie(e.jours);
   return <>
     <dl className="chiffres"><div><dt>Jours d’affilée</dt><dd>{jours}</dd></div><div><dt>Fiches ouvertes</dt><dd>{e.vus.length}</dd></div><div><dt>Sections lues</dt><dd>{e.lus.length}<small> sur {sections}</small></dd></div><div><dt>Cartes commencées</dt><dd>{Object.keys(e.cartes).length}</dd></div></dl>
@@ -73,6 +74,11 @@ function HorsLigne() {
   return pret === undefined ? null : <p role="status">{pret ? 'Prête à marcher sans Internet.' : 'Pas encore prête à marcher sans Internet : gardez l’application ouverte et connectée.'}</p>;
 }
 const Externe = ({ href, children }: { href: string; children: string }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>;
+/** Textes de licence des bibliothèques, lus seulement si on les ouvre. */
+function Licences() {
+  const [texte, setTexte] = useState('');
+  return <details onToggle={(x) => { if (x.currentTarget.open && !texte) lireFichier('licences.txt').then((r) => r.text()).then(setTexte, () => setTexte('Texte introuvable. Fermez puis rouvrez cette partie.')); }}><summary>Licences des bibliothèques</summary><pre className="licences">{texte || 'Chargement…'}</pre></details>;
+}
 function Credits() {
   return <div className="texte-cours">
     <h2>Modèles 3D</h2>
@@ -86,6 +92,6 @@ function Credits() {
     <h2>Animations</h2><p>Réalisées dans Blender pour cette application, à partir du squelette de Z-Anatomy.</p>
     <h2>Cours et questions</h2><aside className="encart warning"><strong>Contenu à valider</strong><p>Rédigés par une IA et non relus par un enseignant. Vérifiez chaque point avec vos cours et vos livres. L’application sert à étudier, pas à soigner.</p></aside>
     <h2>Ce que le modèle ne montre pas</h2><p>Le corps entier est masculin ; les organes féminins sont présentés à part, sur un bassin féminin mis à l’échelle. Le bassinet et les vaisseaux dans le rein sont schématiques.</p>
-    <h2>Logiciels</h2><p>Anatomie 3D est un logiciel libre, sous licence <Externe href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</Externe> ou ultérieure, fourni sans garantie. </p><p>React, Three.js, meshoptimizer, marked et Lucide (licences MIT et ISC), police Atkinson Hyperlegible Next (OFL).</p>
+    <h2>Logiciels</h2><p>Anatomie 3D est un logiciel libre, sous licence <Externe href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</Externe> ou ultérieure, fourni sans garantie. <Externe href="https://github.com/sevstudio/Anatomie-3D-free">Voir le code et signaler une erreur</Externe>.</p><p>React, Three.js, meshoptimizer, marked et Lucide (licences MIT et ISC), police Atkinson Hyperlegible Next (OFL).</p><Licences />
   </div>;
 }

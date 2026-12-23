@@ -3,6 +3,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { NOM_SYSTEME, STRUCTURES } from '../noyau/donnees';
 import { normaliser } from '../noyau/texte';
 import type { IdRegion, IdSysteme } from '../noyau/types';
+import { grouper } from '../noyau/grouper';
 
 interface Props { systemes: readonly IdSysteme[]; region: IdRegion | ''; masques: ReadonlySet<string>; selection: string | null; onChoisir: (id: string) => void; onMasquer: (ids: string[], cacher: boolean) => void }
 
@@ -12,7 +13,7 @@ export function Arbre({ systemes, region, masques, selection, onChoisir, onMasqu
   const f = normaliser(filtre);
   const arbre = useMemo(() => systemes.filter((s) => s !== 'insertions').map((sys) => {
     const l = STRUCTURES.filter((s) => s.sys === sys && (!region || s.region === region) && (!f || normaliser(s.fr).includes(f)));
-    const g = [...Map.groupBy(l, (s) => s.groupe || 'Autres')].sort((a, b) => a[0].localeCompare(b[0], 'fr')).map(([nom, x]) => [nom, x.sort((a, b) => a.fr.localeCompare(b.fr, 'fr', { numeric: true }))] as const);
+    const g = [...grouper(l, (s) => s.groupe || 'Autres')].sort((a, b) => a[0].localeCompare(b[0], 'fr')).map(([nom, x]) => [nom, x.sort((a, b) => a.fr.localeCompare(b.fr, 'fr', { numeric: true }))] as const);
     return { sys, n: l.length, g };
   }), [systemes, region, f]);
   const estCache = (id: string) => masques.has(id);

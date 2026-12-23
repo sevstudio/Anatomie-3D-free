@@ -12,17 +12,10 @@ concurrency:
   group: site
 
 jobs:
-  publier:
-    name: Publier
+  compiler:
+    name: Compiler
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.publication.outputs.page_url }}
     defaults:
       run:
         working-directory: application
@@ -32,9 +25,22 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts && npm test && npm run build
-      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: application/dist
+
+  # À part, pour que les dépendances n'aient jamais le droit de publier.
+  publier:
+    name: Publier
+    needs: compiler
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
       - id: publication
         uses: actions/deploy-pages@v5

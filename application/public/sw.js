@@ -7,9 +7,9 @@ const copier = async () => {
   const cache = await caches.open(CACHE);
   await Promise.all(Object.keys(FICHIERS).map(async (f) => {
     if (await cache.match(cle(f))) return;
-    const r = await fetch(new URL(f, registration.scope), { cache: 'no-cache' });
+    const r = await fetch(cle(f), { cache: 'no-cache' }); // l'empreinte dans l'adresse évite l'ancienne copie d'un cache intermédiaire
     if (!r.ok) throw new Error(`${f} : ${r.status}`);
-    await cache.put(cle(f), r);
+    await cache.put(cle(f), new Response(r.body, { headers: r.headers })); // une réponse redirigée serait refusée pour ouvrir la page
   }));
 };
 const nettoyer = async () => {
