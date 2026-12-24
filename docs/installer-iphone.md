@@ -14,12 +14,11 @@ Les données des deux versions sont séparées. Pour passer de l’une à l’au
 
 ## Solution 1 : l’écran d’accueil
 
-> [!NOTE]
-> Le site n’est pas encore en ligne. Son adresse sera ajoutée ici.
+**Adresse du site : [sevstudio.github.io/Anatomie-3D-free](https://sevstudio.github.io/Anatomie-3D-free/)**
 
 Il faut iOS 16.4 ou plus récent.
 
-1. Ouvrez l’adresse du site dans **Safari**.
+1. Ouvrez [le site](https://sevstudio.github.io/Anatomie-3D-free/) dans **Safari**.
 2. Touchez **Partager**. Sur les versions récentes d’iOS, ce bouton peut être dans le menu **…**.
 3. Touchez **Sur l’écran d’accueil**. Si l’option **Ouvrir comme app web** s’affiche, laissez-la activée.
 4. Touchez **Ajouter**.

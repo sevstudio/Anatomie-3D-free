@@ -2,6 +2,11 @@
 
 <img src="docs/images/banniere.png" alt="Anatomie 3D, a free and open source anatomy atlas for medical students" width="100%">
 
+<a href="https://sevstudio.github.io/Anatomie-3D-free/"><img src="https://img.shields.io/badge/Open%20the%20app-0b6e60?style=for-the-badge" alt="Open the app" height="44"></a>
+
+**[sevstudio.github.io/Anatomie-3D-free](https://sevstudio.github.io/Anatomie-3D-free/)**
+<br>Free, no account, on computers, tablets and phones
+
 **[Français](README.md)** · **[Contributing](CONTRIBUTING.md)** · **[Credits](CREDITS.md)** · **[License](LICENSE)**
 
 </div>
@@ -30,7 +35,11 @@ Many medical students look for a 3D anatomy app and cannot find a free one. Anat
 
 It works offline. Everything stays on your device: no account, no server, no tracking.
 
-## Run it
+## Use it
+
+**Open [the website](https://sevstudio.github.io/Anatomie-3D-free/).** There is nothing to install, and it also works offline after the first visit. The site is hosted by GitHub, which [logs visitors’ IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) for security. Your notes and progress stay on your device.
+
+## Run it from the source
 
 You need [Node.js](https://nodejs.org) 24 or later.
 
@@ -42,7 +51,7 @@ npm run dev
 
 To develop on a phone or tablet, run `npm install` then `npm start` in `mobile/` and scan the QR code with [Expo Go](https://expo.dev/go).
 
-There is no ready-made download or hosted site yet. To make your own, fork this repository and run **Fichiers d’installation** (Android APK, unsigned iOS IPA) or **Site** (GitHub Pages) from the Actions tab. On iPhone, the site can be added to the home screen and used offline, or the IPA can be installed with SideStore. The install guides, in French, are in [`docs/`](docs). The APK has only been tried on a virtual Android phone, and the IPA has never been launched on an iPhone.
+There is no ready-made Android or iPhone file yet. To make your own, fork this repository and run **Fichiers d’installation** (Android APK, unsigned iOS IPA) or **Site** (GitHub Pages) from the Actions tab. On iPhone, the site can be added to the home screen and used offline, or the IPA can be installed with SideStore. The install guides, in French, are in [`docs/`](docs). The APK has only been tried on a virtual Android phone, and the IPA has never been launched on an iPhone.
 
 ## License
 

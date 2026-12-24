@@ -1,5 +1,7 @@
 # Installer Anatomie 3D sur Android
 
+**Sans rien installer, l’application s’ouvre aussi dans le navigateur : [sevstudio.github.io/Anatomie-3D-free](https://sevstudio.github.io/Anatomie-3D-free/).** La suite concerne le fichier APK.
+
 Il faut un téléphone ou une tablette sous Android 7 ou plus récent, et environ 200 Mo libres. Le fichier pèse environ 42 Mo. Aucun compte n’est demandé.
 
 Le fichier n’est pas encore proposé au téléchargement. Pour le fabriquer, voir [le README](../README.md#fabriquer-les-fichiers-android-et-iphone).

@@ -6,6 +6,10 @@ tags:
 
 # Journal
 
+## 2026-12-24
+
+- Dépôt public et site en ligne. Son adresse est en haut du README et dans les tutoriels : [[Version web]].
+
 ## 2026-12-23
 
 - Corrigé après une relecture complète : l’application ne démarrait pas avant iOS 17.4, et le site ne se rouvrait pas sans Internet chez certains hébergeurs. Licences des bibliothèques et lien vers le code ajoutés : [[Version web]].

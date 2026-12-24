@@ -10,11 +10,12 @@ tags:
 
 - [ ] Faire relire le cours et les questions par un enseignant : [[Anatomie]]
 - [x] Choisir la licence : GPL v3 pour le code, voir [[Modèles 3D et licences]]
-- [ ] Rendre le dépôt GitHub public
+- [x] Rendre le dépôt GitHub public
 - [ ] Essayer sur de vrais téléphones, iPhone et Android : [[Application mobile]]
 - [x] Préparer l’APK et l’IPA : [[Application mobile]]
 - [x] Préparer la version web pour l’écran d’accueil : [[Version web]]
-- [ ] Mettre la version web en ligne : GitHub Pages est prêt, mais demande un dépôt public
+- [x] Mettre la version web en ligne : [[Version web]]
+- [ ] Proposer l’APK et l’IPA au téléchargement : [[Application mobile]]
 
 ## Contenu
 

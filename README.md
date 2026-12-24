@@ -2,6 +2,11 @@
 
 <img src="docs/images/banniere.png" alt="Anatomie 3D, l’atlas d’anatomie libre et gratuit pour les étudiants en médecine" width="100%">
 
+<a href="https://sevstudio.github.io/Anatomie-3D-free/"><img src="https://img.shields.io/badge/Ouvrir%20l%E2%80%99application-0b6e60?style=for-the-badge" alt="Ouvrir l’application" height="44"></a>
+
+**[sevstudio.github.io/Anatomie-3D-free](https://sevstudio.github.io/Anatomie-3D-free/)**
+<br>Gratuit, sans compte, sur ordinateur, tablette et téléphone
+
 [![Contrôles](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 [![Licence : GPL v3](https://img.shields.io/badge/code-GPL%20v3-0b6e60)](LICENSE)
 [![Modèles 3D : CC BY-SA 4.0](https://img.shields.io/badge/mod%C3%A8les%203D-CC%20BY--SA%204.0-0b6e60)](CREDITS.md)
@@ -65,16 +70,20 @@ L’application marche sans Internet. Tout reste sur votre appareil : ni compte,
 
 ## Installer
 
+**Le plus simple : ouvrez [le site](https://sevstudio.github.io/Anatomie-3D-free/).** Il n’y a rien à installer. Après la première ouverture, il marche aussi sans Internet.
+
 > [!NOTE]
-> Il n’y a pas encore de version prête à télécharger, ni de site en ligne, ni de fiche sur les magasins d’applications. En attendant, chacun peut fabriquer la sienne à partir de ce dépôt.
+> Il n’y a pas encore de fichier Android ou iPhone prêt à télécharger, ni de fiche sur les magasins d’applications. Chacun peut fabriquer ces fichiers à partir de ce dépôt.
 
 | Appareil | Comment | Sans Internet |
 | --- | --- | --- |
-| **Ordinateur** | Dans le navigateur, voir ci-dessous | Oui, avec la version compilée |
-| **Android** | Un fichier APK à installer : [tutoriel](docs/installer-android.md) | Oui |
-| **iPhone et iPad** | Le site ajouté à l’écran d’accueil, ou un fichier IPA avec SideStore : [tutoriel](docs/installer-iphone.md) | Oui |
+| **Ordinateur** | [Le site](https://sevstudio.github.io/Anatomie-3D-free/), dans le navigateur | Oui, après la première ouverture |
+| **Android** | [Le site](https://sevstudio.github.io/Anatomie-3D-free/), ou un fichier APK à installer : [tutoriel](docs/installer-android.md) | Oui |
+| **iPhone et iPad** | [Le site](https://sevstudio.github.io/Anatomie-3D-free/) ajouté à l’écran d’accueil, ou un fichier IPA avec SideStore : [tutoriel](docs/installer-iphone.md) | Oui |
 
-### Sur ordinateur
+Le site est hébergé par GitHub, qui [enregistre l’adresse IP des visiteurs](https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) pour sa sécurité. Vos notes et votre progression ne quittent pas votre appareil.
+
+### Lancer le projet sur son ordinateur
 
 Il faut [Node.js](https://nodejs.org) 24 ou plus récent. Téléchargez le projet avec le bouton **Code** en haut de cette page, ou clonez-le.
 
@@ -90,7 +99,7 @@ L’application s’ouvre dans le navigateur. Sous Windows, un double-clic sur `
 
 Copiez ce dépôt sur votre compte avec **Fork**. Dans l’onglet **Actions**, choisissez **Fichiers d’installation**, puis **Run workflow**. L’APK sort signé avec une clé de test publique, l’IPA sans signature : la suite est dans [Application mobile](coffre/04%20Technique/Application%20mobile.md).
 
-### Mettre le site en ligne
+### Mettre son propre site en ligne
 
 `npm run build` produit un dossier `application/dist/` d’environ 14 Mo, à déposer sur n’importe quel hébergement de fichiers en `https`. Il n’y a pas de serveur à gérer. Pour GitHub Pages, lancez **Site** dans l’onglet Actions. Le détail est dans [Version web](coffre/04%20Technique/Version%20web.md).
 
@@ -110,6 +119,7 @@ Scannez ensuite le code QR. La marche à suivre complète, dont le compte Expo d
 
 | Version | Essai |
 | --- | --- |
+| Site en ligne | Sur ordinateur, en taille téléphone, avec puis sans Internet |
 | Navigateur sur ordinateur | Tous les écrans, et chaque quiz jusqu’au bilan |
 | APK | Sur un Android 15 virtuel, pas encore sur un vrai téléphone |
 | IPA | Fabriqué et contrôlé, jamais lancé sur un iPhone |
